@@ -1,0 +1,12 @@
+{
+  "name": "ortalma-website",
+  "version": "1.0.0",
+  "description": "ORTALMA Official Website",
+  "main": "build.js",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

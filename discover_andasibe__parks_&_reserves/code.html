@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Discover Andasibe - ORTALMA</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#17cf17", // Lush Green
+                        "primary-dark": "#0ea30e",
+                        "secondary": "#0e1b0e", // Deep Forest Green/Black
+                        "background-light": "#f8fcf8", // Very light mint/white
+                        "background-dark": "#112111", // Dark Forest
+                        "accent-light": "#e7f3e7", // Light Green BG
+                        "text-main": "#0e1b0e",
+                        "text-muted": "#4e974e",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for tables if needed */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        .dark .glass-panel {
+            background: rgba(17, 33, 17, 0.85);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-text-main dark:text-gray-100 antialiased overflow-x-hidden transition-colors duration-300">
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 w-full glass-panel border-b border-primary/10 dark:border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="size-8 text-primary">
+                        <span class="material-symbols-outlined text-4xl">travel_explore</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-secondary dark:text-white leading-none">ORTALMA
+                        </h1>
+                        <p class="text-[10px] tracking-widest uppercase text-text-muted font-semibold">Alaotra-Mangoro
+                            Tourism</p>
+                    </div>
+                </div>
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium text-secondary hover:text-primary dark:text-gray-200 dark:hover:text-primary transition-colors"
+                        href="#">Destinations</a>
+                    <a class="text-sm font-medium text-secondary hover:text-primary dark:text-gray-200 dark:hover:text-primary transition-colors"
+                        href="#">Events</a>
+                    <a class="text-sm font-medium text-secondary hover:text-primary dark:text-gray-200 dark:hover:text-primary transition-colors"
+                        href="#">Plan Your Trip</a>
+                    <a class="text-sm font-medium text-secondary hover:text-primary dark:text-gray-200 dark:hover:text-primary transition-colors"
+                        href="#">Contact</a>
+                </nav>
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <button
+                        class="hidden sm:flex text-secondary dark:text-gray-200 hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                    <button
+                        class="hidden sm:flex text-secondary dark:text-gray-200 hover:text-primary transition-colors gap-1 text-sm font-bold">
+                        <span class="material-symbols-outlined text-lg">language</span>
+                        EN
+                    </button>
+                    <a class="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full text-sm font-bold transition-all shadow-lg shadow-primary/20 flex items-center gap-2"
+                        href="#book">
+                        <span>Book Now</span>
+                        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="relative h-[85vh] w-full flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img alt="Lush rainforest landscape of Andasibe with mist over the canopy"
+                class="w-full h-full object-cover"
+                data-alt="Lush rainforest landscape of Andasibe with mist over the canopy"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRKR92nFrqRttjwnrzZw3fsvWqFeKT8dYjTKFps_jl1fUVezHKkSZ1X72fefSsEdYlUG-jXn4NHwSK6FDSaSBkxf9jRZEIVCi8kzt3WHMKPb4Z0QHG9I4jJnxEXvk7GuWwgr8ZmQMyfGZsxFCmN3YlNLpMzW5zKkKsv5aLz9eciLBTYlsCoFWx-FIK4nTgD7M9q18mju0_-qqL_JMPecURZOcG9FWsxxkQ93hpwHJEJ7dacRPvhLP5ef_AppsZtvtuEVIUhaG2eALv" />
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-background-light dark:to-background-dark">
+            </div>
+        </div>
+        <!-- Content -->
+        <div
+            class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center gap-6 animate-fade-in-up">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold tracking-widest uppercase mb-4">
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                Discover Madagascar
+            </div>
+            <h1 class="text-5xl md:text-7xl font-display font-bold text-white tracking-tight leading-tight">
+                The Heart of <br />
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-300">Biodiversity</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-100 font-light max-w-2xl leading-relaxed">
+                Immerse yourself in the legendary rainforests of Andasibe. Home to the Indri Indri and a sanctuary for
+                the soul.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                <a class="bg-white text-secondary hover:bg-gray-100 px-8 py-3.5 rounded-full font-bold transition-all shadow-xl flex items-center gap-2"
+                    href="#parks-list">
+                    Explore Parks
+                    <span class="material-symbols-outlined">forest</span>
+                </a>
+                <button
+                    class="px-8 py-3.5 rounded-full font-bold text-white border border-white/30 hover:bg-white/10 backdrop-blur-sm transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined">play_circle</span>
+                    Watch Video
+                </button>
+            </div>
+        </div>
+        <!-- Scroll Indicator -->
+        <div
+            class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/70 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-xs font-medium uppercase tracking-widest">Scroll</span>
+            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+        </div>
+    </section>
+    <!-- Quick Navigation (Sticky Sub-nav concept) -->
+    <nav class="sticky top-20 z-40 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur border-b border-primary/10 overflow-x-auto scrollbar-hide py-4"
+        id="parks-list">
+        <div class="max-w-7xl mx-auto px-4 flex items-center gap-2 md:gap-4 md:justify-center min-w-max">
+            <a class="flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary-dark dark:text-primary font-semibold hover:bg-primary hover:text-white transition-all text-sm whitespace-nowrap group"
+                href="#maromizaha">
+                <span class="material-symbols-outlined text-lg group-hover:text-white transition-colors">science</span>
+                Maromizaha
+            </a>
+            <a class="flex items-center gap-2 px-4 py-2 rounded-full hover:bg-primary/10 text-secondary dark:text-gray-300 font-medium transition-all text-sm whitespace-nowrap"
+                href="#mitsinjo">
+                <span class="material-symbols-outlined text-lg">night_sight_auto</span>
+                Parc Mitsinjo
+            </a>
+            <a class="flex items-center gap-2 px-4 py-2 rounded-full hover:bg-primary/10 text-secondary dark:text-gray-300 font-medium transition-all text-sm whitespace-nowrap"
+                href="#analamazaotra">
+                <span class="material-symbols-outlined text-lg">pets</span>
+                Analamazaotra
+            </a>
+            <a class="flex items-center gap-2 px-4 py-2 rounded-full hover:bg-primary/10 text-secondary dark:text-gray-300 font-medium transition-all text-sm whitespace-nowrap"
+                href="#mantadia">
+                <span class="material-symbols-outlined text-lg">hiking</span>
+                Mantadia
+            </a>
+            <a class="flex items-center gap-2 px-4 py-2 rounded-full hover:bg-primary/10 text-secondary dark:text-gray-300 font-medium transition-all text-sm whitespace-nowrap"
+                href="#vakona">
+                <span class="material-symbols-outlined text-lg">kayaking</span>
+                Vakona
+            </a>
+        </div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col gap-24">
+        <!-- SECTION 1: Maromizaha -->
+        <section class="scroll-mt-32 group" id="maromizaha">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="flex flex-col gap-6 order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-wider text-sm">
+                        <span class="w-8 h-[2px] bg-primary"></span>
+                        Scientific Research
+                    </div>
+                    <h2 class="text-4xl font-display font-bold text-secondary dark:text-white leading-tight">Maromizaha
+                        (GERP)</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Managed by GERP (Groupe d'Étude et de Recherche sur les Primates), Maromizaha is a haven for
+                        researchers and eco-tourists alike. Discover rare orchids, amphibians, and the haunting call of
+                        the Indri in a preserved primary forest setting. This sanctuary emphasizes conservation through
+                        rigorous scientific study.
+                    </p>
+                    <!-- Feature Tags -->
+                    <div class="flex flex-wrap gap-3">
+                        <span
+                            class="px-3 py-1 bg-accent-light dark:bg-primary/10 text-primary-dark dark:text-primary rounded-md text-sm font-medium">Biodiversity
+                            Hotspot</span>
+                        <span
+                            class="px-3 py-1 bg-accent-light dark:bg-primary/10 text-primary-dark dark:text-primary rounded-md text-sm font-medium">Research
+                            Center</span>
+                        <span
+                            class="px-3 py-1 bg-accent-light dark:bg-primary/10 text-primary-dark dark:text-primary rounded-md text-sm font-medium">Orchids</span>
+                    </div>
+                    <!-- Pricing Table -->
+                    <div
+                        class="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                        <div
+                            class="p-4 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 flex justify-between items-center">
+                            <h3 class="font-bold text-secondary dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">payments</span>
+                                Entry Fees &amp; Guides
+                            </h3>
+                            <span class="text-xs text-gray-500 uppercase font-semibold">Updated 2024</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead
+                                    class="text-xs text-gray-500 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                    <tr>
+                                        <th class="px-6 py-3" scope="col">Category</th>
+                                        <th class="px-6 py-3" scope="col">Nationals (MGA)</th>
+                                        <th class="px-6 py-3" scope="col">Foreigners (MGA)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+                                    <tr class="bg-white dark:bg-gray-800">
+                                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">Adult</td>
+                                        <td class="px-6 py-4">2,000 Ar</td>
+                                        <td class="px-6 py-4">45,000 Ar</td>
+                                    </tr>
+                                    <tr class="bg-white dark:bg-gray-800">
+                                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">Student / Child
+                                        </td>
+                                        <td class="px-6 py-4">500 Ar</td>
+                                        <td class="px-6 py-4">25,000 Ar</td>
+                                    </tr>
+                                    <tr class="bg-primary/5 dark:bg-primary/10 font-semibold">
+                                        <td class="px-6 py-4 text-primary-dark dark:text-primary">Guidage (Circuit)</td>
+                                        <td class="px-6 py-4 text-primary-dark dark:text-primary">20,000 - 40,000 Ar
+                                        </td>
+                                        <td class="px-6 py-4 text-primary-dark dark:text-primary">40,000 - 60,000 Ar
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative order-1 lg:order-2 h-full min-h-[400px]">
+                    <div
+                        class="absolute inset-0 bg-primary/20 rounded-2xl transform rotate-3 transition-transform group-hover:rotate-6 duration-500">
+                    </div>
+                    <img alt="Dense green primary forest of Maromizaha"
+                        class="relative rounded-2xl w-full h-full object-cover shadow-2xl"
+                        data-alt="Dense green primary forest of Maromizaha"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVNLW8yO0P1IlgDedFLHmDxbSDkT68JWyEqz_ppx_WEq7Mz8Y2VA2vM71kQLLbMzGKvEeS9OgMvFPLtPSgxib_I7CFpUBuyzQQl-yZz3Q-kJA8-wtSf4_RNcW0sL3lc2qCmDGB2IaQUklaUTA5ae1crPUVP2xNfR5WwSM07_nL4lT4iePcOF2aud3ps13pftNWhZgf-JqeFbBJ9_upbTpuhIJbGxyISnGn1LnyeD3FzytWNDaKntNSRo5OjL535uQIEOpFt6K3wgZY" />
+                    <div
+                        class="absolute bottom-6 left-6 right-6 bg-white/90 dark:bg-gray-900/90 backdrop-blur p-4 rounded-lg shadow-lg border border-white/20">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary text-3xl">location_on</span>
+                            <div>
+                                <p class="text-xs uppercase text-gray-500 font-bold">Location</p>
+                                <p class="text-sm font-bold text-secondary dark:text-white" data-location="Anevoka">RN2,
+                                    140km from Tana</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Divider -->
+        <hr class="border-gray-200 dark:border-gray-800" />
+        <!-- SECTION 2: Parc Mitsinjo -->
+        <section class="scroll-mt-32 group" id="mitsinjo">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="relative h-full min-h-[400px]">
+                    <div
+                        class="absolute inset-0 bg-primary/20 rounded-2xl transform -rotate-3 transition-transform group-hover:-rotate-6 duration-500">
+                    </div>
+                    <img alt="Chameleon resting on a branch during a night walk"
+                        class="relative rounded-2xl w-full h-full object-cover shadow-2xl"
+                        data-alt="Chameleon resting on a branch during a night walk"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA25rJ56kiHIXB9MSXRWHbz41weYmJ-K86E-4EztAZGsuLFVUlYY6lIl5wajsx56Hh8-V37Y3wb8FuyJl4vEXeKvIdTWjniK_40biG63WU8XnxeBbuVHifDI4iIix0G5c6E7FKnB639BRU_3jwUtjgyoETVTV73ic49jGwu2YHnv70vXRorxBZJxgmJlNaFc-dygWo0RmKu1YCm7RB3UHZupL-A2NlAIISMZHdXJTBjAHfNsP-5Mze0aqGqAWc7OMd4AJbZUdSfUfm7" />
+                </div>
+                <div class="flex flex-col gap-6">
+                    <div class="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-wider text-sm">
+                        <span class="w-8 h-[2px] bg-primary"></span>
+                        Community &amp; Nocturnal
+                    </div>
+                    <h2 class="text-4xl font-display font-bold text-secondary dark:text-white leading-tight">Parc
+                        Mitsinjo</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Managed by the local community association "Association Mitsinjo", this park offers a more
+                        intimate experience. It is famous for its night walks where you can spot the mouse lemur,
+                        sleeping chameleons, and unique frogs. Your visit directly supports local reforestation and
+                        community projects.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span
+                            class="px-3 py-1 bg-accent-light dark:bg-primary/10 text-primary-dark dark:text-primary rounded-md text-sm font-medium">Night
+                            Walks</span>
+                        <span
+                            class="px-3 py-1 bg-accent-light dark:bg-primary/10 text-primary-dark dark:text-primary rounded-md text-sm font-medium">Community
+                            Based</span>
+                        <span
+                            class="px-3 py-1 bg-accent-light dark:bg-primary/10 text-primary-dark dark:text-primary rounded-md text-sm font-medium">Tree
+                            Nursery</span>
+                    </div>
+                    <div
+                        class="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                        <div
+                            class="p-4 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 flex justify-between items-center">
+                            <h3 class="font-bold text-secondary dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">payments</span>
+                                Tarifs (Day &amp; Night)
+                            </h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead
+                                    class="text-xs text-gray-500 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                    <tr>
+                                        <th class="px-6 py-3" scope="col">Visit Type</th>
+                                        <th class="px-6 py-3" scope="col">Nationals</th>
+                                        <th class="px-6 py-3" scope="col">Foreigners</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+                                    <tr class="bg-white dark:bg-gray-800">
+                                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">Day Visit</td>
+                                        <td class="px-6 py-4">3,000 Ar</td>
+                                        <td class="px-6 py-4">35,000 Ar</td>
+                                    </tr>
+                                    <tr class="bg-white dark:bg-gray-800">
+                                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">Night Walk</td>
+                                        <td class="px-6 py-4">5,000 Ar</td>
+                                        <td class="px-6 py-4">30,000 Ar</td>
+                                    </tr>
+                                    <tr class="bg-primary/5 dark:bg-primary/10 font-semibold">
+                                        <td class="px-6 py-4 text-primary-dark dark:text-primary">Guide Fee</td>
+                                        <td class="px-6 py-4 text-primary-dark dark:text-primary">20,000 Ar</td>
+                                        <td class="px-6 py-4 text-primary-dark dark:text-primary">40,000 Ar</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Divider -->
+        <hr class="border-gray-200 dark:border-gray-800" />
+        <!-- SECTION 3: PN Analamazaotra -->
+        <section class="scroll-mt-32 group" id="analamazaotra">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="flex flex-col gap-6 order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-wider text-sm">
+                        <span class="w-8 h-[2px] bg-primary"></span>
+                        National Park
+                    </div>
+                    <h2 class="text-4xl font-display font-bold text-secondary dark:text-white leading-tight">PN
+                        Analamazaotra</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                        The most famous park in the region, managed by Madagascar National Parks (MNP). It is the
+                        easiest place to observe the Indri Indri, the largest living lemur, known for its distinct song
+                        that echoes through the forest for kilometers.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span
+                            class="px-3 py-1 bg-accent-light dark:bg-primary/10 text-primary-dark dark:text-primary rounded-md text-sm font-medium">Indri
+                            Indri</span>
+                        <span
+                            class="px-3 py-1 bg-accent-light dark:bg-primary/10 text-primary-dark dark:text-primary rounded-md text-sm font-medium">Easy
+                            Trails</span>
+                        <span
+                            class="px-3 py-1 bg-accent-light dark:bg-primary/10 text-primary-dark dark:text-primary rounded-md text-sm font-medium">Birdwatching</span>
+                    </div>
+                    <div
+                        class="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                        <div class="p-4 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
+                            <h3 class="font-bold text-secondary dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">local_activity</span>
+                                MNP Official Rates
+                            </h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead
+                                    class="text-xs text-gray-500 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                                    <tr>
+                                        <th class="px-6 py-3" scope="col">Visitor</th>
+                                        <th class="px-6 py-3" scope="col">Entrance</th>
+                                        <th class="px-6 py-3" scope="col">Guide (Group 1-4)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+                                    <tr class="bg-white dark:bg-gray-800">
+                                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">Adult (Foreign)
+                                        </td>
+                                        <td class="px-6 py-4">45,000 Ar</td>
+                                        <td class="px-6 py-4 align-middle border-l border-gray-100 dark:border-gray-700"
+                                            rowspan="3">
+                                            <div class="flex flex-col gap-1">
+                                                <span class="font-bold text-secondary dark:text-white">Circuits:</span>
+                                                <span>Indri 1: 30,000 Ar</span>
+                                                <span>Indri 2: 40,000 Ar</span>
+                                                <span>Aventure: 50,000 Ar</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="bg-white dark:bg-gray-800">
+                                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">Child (Foreign)
+                                        </td>
+                                        <td class="px-6 py-4">25,000 Ar</td>
+                                    </tr>
+                                    <tr class="bg-white dark:bg-gray-800">
+                                        <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">Adult (National)
+                                        </td>
+                                        <td class="px-6 py-4">2,000 Ar</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative order-1 lg:order-2 h-full min-h-[400px]">
+                    <div
+                        class="absolute inset-0 bg-primary/20 rounded-2xl transform rotate-3 transition-transform group-hover:rotate-6 duration-500">
+                    </div>
+                    <img alt="Indri Indri lemur clinging to a tree trunk looking at camera"
+                        class="relative rounded-2xl w-full h-full object-cover shadow-2xl"
+                        data-alt="Indri Indri lemur clinging to a tree trunk looking at camera"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcu6t16hLJN4jpEqQ7C40SgJUGxeyLpl2St64l44sKz_GfRWphkvkLCYfbiCEp_w9UKV-VZqqIJ42QO7bMUcka-nNBbPQPAjTUDo55AUKWuY7dhq_KSvECxYpIz9U0iBztDnz1O6pBtmc1uMHocJmvvCD_awbgLg-IODI01TrGY0eFtst8bkADkMXpEiqX8oi_1zdyU6lvKVDv4ligHs8LUTGqUKEWksy_-bmSuY8qAQbGJbMAmlAzD6Fd2NJ6Rm8i-i5ctzZ2BglR" />
+                    <div class="absolute top-6 right-6">
+                        <span
+                            class="bg-primary text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-lg">Most
+                            Popular</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4 & 5 Compact Grid -->
+        <div class="grid md:grid-cols-2 gap-8 lg:gap-12 mt-8">
+            <!-- PN Mantadia -->
+            <section
+                class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-xl border border-gray-100 dark:border-gray-800 flex flex-col h-full group"
+                id="mantadia">
+                <div class="h-64 rounded-xl overflow-hidden mb-6 relative">
+                    <img alt="Mist rolling over lush mountain peaks in Mantadia"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                        data-alt="Mist rolling over lush mountain peaks in Mantadia"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQvUGiNzO2gX8Z-Ni5vms-pA4DUSlipeD6GSV929mJvU4rpKuJ17iaGzwx0Y_8NBfBklZhgeLxOVi5SHTVf7QvYeXOjz98UmbKhBw-9ME1aoRahIOqD5svBTT_jqlAsQaYdQjlUOib1ket16xg-CeUGCmdS19D-Fx6hs_pAVuGZe8PBOOvqizGF56M2HIxS9APtYSOz_JVT_61XnbMhEaKjIHpKRhfx4ciDYOCEqQP0Sd-MnH0dZkeYt5Wp5vlEYRvFM-vedFXjVX2" />
+                    <div
+                        class="absolute bottom-3 left-3 bg-black/50 backdrop-blur px-3 py-1 rounded text-white text-xs font-bold uppercase">
+                        Wilderness</div>
+                </div>
+                <h2 class="text-2xl font-display font-bold text-secondary dark:text-white mb-3">PN Mantadia</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow">
+                    For the adventurous. A primary forest located 20km north of Andasibe. Offering tougher trekking
+                    trails, waterfalls, and a wilder atmosphere. Requires a 4x4 vehicle.
+                </p>
+                <div class="bg-background-light dark:bg-gray-800 p-4 rounded-lg">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-bold text-secondary dark:text-white">Entry (Foreigner)</span>
+                        <span class="text-sm font-bold text-primary">45,000 Ar</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-bold text-secondary dark:text-white">Guide (Circuit)</span>
+                        <span class="text-sm font-bold text-primary">40k - 60k Ar</span>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 italic">
+                        *Vehicle rental required for access
+                    </div>
+                </div>
+                <button
+                    class="w-full mt-6 py-3 rounded-lg border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-colors">View
+                    Trail Map</button>
+            </section>
+            <!-- Réserve Vakona -->
+            <section
+                class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-xl border border-gray-100 dark:border-gray-800 flex flex-col h-full group"
+                id="vakona">
+                <div class="h-64 rounded-xl overflow-hidden mb-6 relative">
+                    <img alt="Close up of a friendly Brown Lemur on a wooden railing"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                        data-alt="Close up of a friendly Brown Lemur on a wooden railing"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn0YMeW4fiqs0OBfCnUhpp1HyhP5Rg-jA8PRK3f0Sv3CrpfZFTubLb9FNg6M9ckTa0PFqOeS2YX_995WrniLi7xWjOIGhrNMTOoHBjJnh07NWIpaS1NJrl5dbFQo39KR8UzEn8CbgbEGxddoP7lh0QdcPqx6nXMZITHf-T_Y_7Ri5gLHFMns9MB3XwNog4w_eNbfK7A8tadmRKO0lbYetzCTgS-EhrAjQoGOBO7ZnUu68iSKenqdATORckbaSy4pv3P1ctrNbwhdIt" />
+                    <div
+                        class="absolute bottom-3 left-3 bg-black/50 backdrop-blur px-3 py-1 rounded text-white text-xs font-bold uppercase">
+                        Private Reserve</div>
+                </div>
+                <h2 class="text-2xl font-display font-bold text-secondary dark:text-white mb-3">Réserve Privée Vakona
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow">
+                    Known as "Lemur Island". This private sanctuary allows for up-close encounters with habituated
+                    lemurs. Ideal for families and photographers wanting guaranteed sightings.
+                </p>
+                <div class="bg-background-light dark:bg-gray-800 p-4 rounded-lg">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-bold text-secondary dark:text-white">Entry (Adult)</span>
+                        <span class="text-sm font-bold text-primary">30,000 Ar</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-bold text-secondary dark:text-white">Entry (Child)</span>
+                        <span class="text-sm font-bold text-primary">15,000 Ar</span>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 italic">
+                        *Canoe trip included in entry
+                    </div>
+                </div>
+                <button
+                    class="w-full mt-6 py-3 rounded-lg border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-colors">Book
+                    Visit</button>
+            </section>
+        </div>
+    </main>
+    <!-- Call to Action Banner -->
+    <section class="w-full py-20 bg-secondary dark:bg-black text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+        </div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <h2 class="text-3xl md:text-5xl font-display font-bold mb-6">Ready to hear the song of the Indri?</h2>
+            <p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">Plan your eco-trip to Andasibe today. We can help
+                you find certified guides, sustainable lodges, and transport.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                    class="bg-primary hover:bg-primary-dark text-white text-lg font-bold py-4 px-10 rounded-lg transition-transform hover:-translate-y-1 shadow-lg shadow-primary/30">
+                    Contact ORTALMA
+                </button>
+                <button
+                    class="bg-transparent border border-gray-500 hover:border-white text-white text-lg font-bold py-4 px-10 rounded-lg transition-colors">
+                    Download Brochure (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-primary text-3xl">travel_explore</span>
+                        <h3 class="text-lg font-bold text-secondary dark:text-white">ORTALMA</h3>
+                    </div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                        Office Régional du Tourisme d'Alaotra-Mangoro. Promoting sustainable tourism and conservation.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-secondary dark:text-white mb-4">Explore</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">Andasibe</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Moramanga</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Lac Alaotra</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Anjozorobe</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-secondary dark:text-white mb-4">Information</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">Transport</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Accommodation</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Guides</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-secondary dark:text-white mb-4">Contact Us</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Route Nationale 2, Moramanga</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">+261 38 09 793 35</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">contact@ortalma.mg</p>
+                </div>
+            </div>
+            <div
+                class="border-t border-gray-100 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-400">© 2024 ORTALMA. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a class="text-gray-400 hover:text-primary" href="#"><span
+                            class="material-symbols-outlined text-xl">social_leaderboard</span></a>
+                    <a class="text-gray-400 hover:text-primary" href="#"><span
+                            class="material-symbols-outlined text-xl">photo_camera</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

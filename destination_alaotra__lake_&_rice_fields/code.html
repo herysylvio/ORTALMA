@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Destination Alaotra - ORTALMA</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#279df1",
+                        "primary-dark": "#1d7bc4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101b22",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Be Vietnam Pro", "Noto Sans", sans-serif;
+        }
+
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+        <!-- Navbar -->
+        <header
+            class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md px-10 py-3 transition-colors duration-200">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-4 text-slate-900 dark:text-white">
+                    <div class="size-8 text-primary">
+                        <span class="material-symbols-outlined text-4xl">travel_explore</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">
+                        ORTALMA</h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-9">
+                    <a class="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal"
+                        href="#">Destinations</a>
+                    <a class="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal"
+                        href="#">Experiences</a>
+                    <a class="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal"
+                        href="#">Plan Your Trip</a>
+                    <a class="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal"
+                        href="#">About Us</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden lg:flex w-64 items-center rounded-lg bg-slate-100 dark:bg-slate-800 px-3 py-2">
+                    <span class="material-symbols-outlined text-slate-400">search</span>
+                    <input
+                        class="w-full bg-transparent px-2 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
+                        placeholder="Search" />
+                </div>
+                <button
+                    class="hidden sm:flex items-center justify-center rounded-lg h-10 px-4 bg-primary hover:bg-primary-dark transition-colors text-white text-sm font-bold shadow-md shadow-primary/20">
+                    <span>Contact Guides</span>
+                </button>
+                <button
+                    class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="text-xs font-bold">EN</span>
+                </button>
+            </div>
+        </header>
+        <!-- Main Content Wrapper -->
+        <main class="flex flex-col items-center w-full">
+            <!-- Hero Section -->
+            <section class="relative w-full h-[600px] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img alt="Panoramic view of calm blue lake waters in Madagascar" class="w-full h-full object-cover"
+                        data-alt="Calm lake waters with mountains in distance"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_L9vAe7tDMHY38-IcKROEy2OoB4yKJt0TF7WnWRcxb8i1zyMGIdszACC90o_xrM-dAfiqgUNFfEUe-F0Cg-DRoJ9RuI9WO5xxdSloxrqVUJhpT_Cnz_XP-yhI8KpzH3t0OKSgxqRhe2yfBCo2u3lh7F4v3JXqEG8sBpdI8NuL9a7uOd6aoKqXODhwKC8XlGMruroz2vyeYVJ8YddMbsw7S1k9wDthTEnq0zRBDssE-O2IsLSjONWQ-9cYUkg-ajAd1cufjfb0YV6Y" />
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-transparent to-slate-900/60">
+                    </div>
+                </div>
+                <div
+                    class="relative z-10 text-center px-4 max-w-4xl flex flex-col items-center gap-6 animate-fade-in-up">
+                    <span
+                        class="inline-block py-1 px-3 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold tracking-wider uppercase border border-white/30">
+                        Alaotra-Mangoro Region
+                    </span>
+                    <h1 class="text-white text-5xl md:text-7xl font-black leading-tight tracking-tight drop-shadow-lg">
+                        Lac Alaotra
+                    </h1>
+                    <p class="text-slate-100 text-lg md:text-xl font-medium max-w-2xl leading-relaxed drop-shadow-md">
+                        The blue heart of Madagascar. A sanctuary for endemic wildlife, a granary for the nation, and an
+                        untouched paradise for the eco-conscious traveler.
+                    </p>
+                    <div class="flex gap-4 mt-4">
+                        <button
+                            class="h-12 px-8 rounded-full bg-primary hover:bg-primary-dark text-white font-bold transition-all transform hover:scale-105 shadow-lg shadow-primary/30 flex items-center gap-2">
+                            <span>Plan Your Visit</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                        <button
+                            class="h-12 px-8 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold border border-white/30 transition-all flex items-center gap-2">
+                            <span>View Map</span>
+                            <span class="material-symbols-outlined text-sm">map</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- Introduction Text -->
+            <section class="w-full max-w-[960px] px-6 py-16 md:py-24 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">An Ecosystem of Rare
+                    Beauty</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-lg leading-relaxed max-w-3xl mx-auto">
+                    Spanning over 900 square kilometers, Lake Alaotra is the largest lake in Madagascar. It is more than
+                    just a body of water; it is a lifeline for the region's agriculture and a critical habitat for some
+                    of the world's most endangered species.
+                </p>
+                <div class="h-1 w-20 bg-primary mx-auto mt-10 rounded-full"></div>
+            </section>
+            <!-- Feature Section: Rice Fields (Zigzag Layout) -->
+            <section class="w-full bg-white dark:bg-slate-900 py-16 md:py-24">
+                <div class="max-w-[1200px] mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 md:order-1 flex flex-col gap-6">
+                        <div class="flex items-center gap-2 text-primary font-bold tracking-widest uppercase text-xs">
+                            <span class="material-symbols-outlined text-sm">agriculture</span>
+                            Agritourism
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
+                            Le Grenier à Riz de Madagascar
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                            Alaotra is often called the "Rice Bowl" of the island. The fertile plains surrounding the
+                            lake produce hundreds of thousands of tons of rice annually. In season, the landscape
+                            transforms into a vibrant patchwork of emerald greens and harvest golds.
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                            Visitors can engage in immersive agritourism experiences, learning traditional cultivation
+                            techniques from local farmers and understanding the vital connection between the land and
+                            the Malagasy people.
+                        </p>
+                        <a class="text-primary hover:text-primary-dark font-bold inline-flex items-center gap-1 mt-2 group"
+                            href="#">
+                            Explore Agritourism Activities
+                            <span
+                                class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div
+                        class="order-1 md:order-2 relative rounded-2xl overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-black/50 aspect-[4/3] group">
+                        <img alt="Lush green terraced rice fields under sunlight"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="Green rice fields landscape"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2S0oEPvIR4hGZIAnDlfUdIKH44pZZW_2fnE8ki_N7LuTzCh0sJtezQyzo0HtsxX51WDW1SrmXaB7cM8j1KszzzCuVuL5iSb7TIk_MkgKIbdGHR4g6QJeWDtv1MGLgyVQnUG72WyIxu_Id1nwY_XnhwSxl3P27LupFInPW7rVz-y4T5vtmpLZq0ZhIq4pWMCqGKDhrqjtnZTRmp7q_N1qUeQvuihB4CQD6FK1RiTgXIblmGYlDZk-J6p-jddieUA7FOvP9jraJp2bF" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="text-sm font-medium opacity-90">Ambatondrazaka Plains</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Feature Section: Wildlife (Zigzag Layout - Reversed) -->
+            <section class="w-full bg-slate-50 dark:bg-background-dark py-16 md:py-24">
+                <div class="max-w-[1200px] mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                    <div
+                        class="relative rounded-2xl overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-black/50 aspect-[4/3] group">
+                        <img alt="A lemur resting on a tree branch looking curious"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="Lemur in natural habitat"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu2JuO-eGn-7ZJ0KvtR0TVzXQMe1LcXpvLQlA1rmB_fCpy-UOGgxFooCw7ppfST68C-0-CRzW9Eyf6gbNRTMwJqIkSJpfU_P6dMdgY1wyvGS5i8xe2e1xPkQzAssAudX6NKqW1awHKyoH7kK-HS0gULkfwkV5Yvwgo2QXACRU3cIlZ8gJqm0Sl7R7-JB7tpZWc_NCZAViNd0yY5oYxAzSBnY7mbRDedZlgFhvqxri3vrJm-4ucz3FEQ4L6IFNc8xqvRHXnohFXY8o7" />
+                        <div
+                            class="absolute top-4 right-4 bg-white/90 dark:bg-slate-800/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                            <span class="material-symbols-outlined text-primary text-sm">verified</span>
+                            <span class="text-xs font-bold text-slate-800 dark:text-white">Endemic Species</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-6">
+                        <div class="flex items-center gap-2 text-primary font-bold tracking-widest uppercase text-xs">
+                            <span class="material-symbols-outlined text-sm">flutter_dash</span>
+                            Wildlife Conservation
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
+                            Sanctuary of the Bandro
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                            The lake's marshes are the exclusive home of the <strong>Bandro</strong> (<em>Hapalemur
+                                alaotrensis</em>), a gentle bamboo lemur that lives entirely within the papyrus reeds.
+                            This unique adaptation makes it a singular sight for wildlife enthusiasts.
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                            Birdwatchers will find paradise here. The wetlands host critically endangered waterbirds
+                            like the Madagascar Pochard and the Madagascar Grebe. Our guided eco-tours ensure respectful
+                            observation that supports conservation efforts.
+                        </p>
+                        <div class="flex gap-3 pt-2">
+                            <button
+                                class="px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold transition-colors shadow-lg shadow-primary/20">
+                                Book a Guide
+                            </button>
+                            <button
+                                class="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold transition-colors">
+                                Download Bird Checklist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Key Sites Grid -->
+            <section class="w-full px-6 py-20 max-w-[1200px]">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                    <div class="max-w-xl">
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-2">Key Sites Around the Lake
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-400">Discover the villages and viewpoints that define
+                            the Alaotra experience.</p>
+                    </div>
+                    <a class="text-primary hover:text-primary-dark font-medium text-sm flex items-center gap-1"
+                        href="#">
+                        See all locations <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div
+                        class="group relative flex flex-col overflow-hidden rounded-xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img alt="Aerial view of a bustling Malagasy town near water"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                data-location="Ambatondrazaka"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCChrw1y98UjQDfqN3__3A63ZNxX7RSJW6FSowpACNX34RCOR1lfPGPVyvqbvyc-QBoVrPQgCL3IdCgg3eiwK-6bZ05AFmn3g_4xm4RhTGfuyuya7FycA1qa3fEhMN70uz7UF7kEhyDd847gLYVfae5QEFD2wb8p5zRpPmerrHkxRYNLwxeE2pQUW_J-YQkd-aGnHdi-Pdkc6CS9vzhHTujvNnQQNwCG3CKHl7chZYGPYd-3QNWbQ8MSk57eYH5BsqAVDqUJrb6fc7B" />
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Ambatondrazaka</h3>
+                                <span
+                                    class="bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide">Main
+                                    Hub</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-3 mb-4">
+                                The regional capital and the perfect base for your explorations. Bustling markets, local
+                                eateries, and access to all transport links.
+                            </p>
+                            <div
+                                class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center text-slate-500 dark:text-slate-400 text-xs font-medium">
+                                <span class="material-symbols-outlined text-base mr-1">hotel</span> Hotels available
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div
+                        class="group relative flex flex-col overflow-hidden rounded-xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img alt="Peaceful village with traditional houses"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                data-location="Imerimandroso"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6E7f_9CY6Ru0GpFTRVSD2PdS1POYrwjOap0-SZubUEhVxRRdGukr_FSSheAu7XxSwGtx8nARH9TwzLMrJYOvLhfyQbKGGMkmmCl-tdkdnhdj599opcgkRn7hFpPSxGF09lBMVwU0bRN9r_WNPlp2YALR8GHj4UkqVhVEooEEdBjP0OTtm22r_sVRIyCa1t1mpJ-3-EkPbkrpvLKbVvmydS9SjmYI4uHP8jkE0yNgG6ZUwp9bFnmh7Vjnaw4kKUjdT8kDAcsz_G2dL" />
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Imerimandroso</h3>
+                                <span
+                                    class="bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-300 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide">Culture</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-3 mb-4">
+                                Located on a rocky promontory, offering panoramic views of the lake. A historical site
+                                rich in legends and traditional architecture.
+                            </p>
+                            <div
+                                class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center text-slate-500 dark:text-slate-400 text-xs font-medium">
+                                <span class="material-symbols-outlined text-base mr-1">visibility</span> Panoramic View
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div
+                        class="group relative flex flex-col overflow-hidden rounded-xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300">
+                        <div class="h-48 overflow-hidden">
+                            <img alt="Wetlands with reeds and water birds"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                data-location="Andreba Gara"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4CTzO2YSTjbZkzc0r1Au3oL6NdiqTLZXL5_L_gKaJ8QpqNf-ZulEKsw7bbMZp0jA8UjPHfSihKTSY4z3elvnoRRiiqWtKG2hgGY5_WWRK77TtQII_FahyYVvnc2htVbqdyIQC2HaA4iE00pcAXNChYK9b2lrFcA2_NrEZ3O_REOkZP6MJjxdGpPDAUgzR7J1p6yemsLTNKj8H2MCg1HA6TkuxsDIj5Hh6dY2A9SdPbLSOTClI8RmQfiVxuqahjmi2B9YubMiuMp1z" />
+                        </div>
+                        <div class="p-5 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Andreba Gara</h3>
+                                <span
+                                    class="bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide">Ecotourism</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-3 mb-4">
+                                The primary gateway for Bandro observation. Here, community-led conservation projects
+                                allow you to visit the marshes responsibly.
+                            </p>
+                            <div
+                                class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center text-slate-500 dark:text-slate-400 text-xs font-medium">
+                                <span class="material-symbols-outlined text-base mr-1">pets</span> Wildlife Spot
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Travel Tips Section -->
+            <section class="w-full bg-slate-100 dark:bg-slate-900 py-16">
+                <div class="max-w-[960px] mx-auto px-6">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center">Practical Information
+                    </h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Tip 1 -->
+                        <div
+                            class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center gap-3">
+                            <div
+                                class="h-12 w-12 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-primary mb-1">
+                                <span class="material-symbols-outlined text-2xl">calendar_month</span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Best Time to Visit</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">May to October offers the driest
+                                weather and best road conditions for exploring the lake circuit.</p>
+                        </div>
+                        <!-- Tip 2 -->
+                        <div
+                            class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center gap-3">
+                            <div
+                                class="h-12 w-12 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-primary mb-1">
+                                <span class="material-symbols-outlined text-2xl">directions_car</span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Getting There</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Accessible via RN 44. Recent
+                                renovations have improved access from Moramanga. 4x4 recommended.</p>
+                        </div>
+                        <!-- Tip 3 -->
+                        <div
+                            class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center gap-3">
+                            <div
+                                class="h-12 w-12 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-primary mb-1">
+                                <span class="material-symbols-outlined text-2xl">backpack</span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">What to Pack</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Light, neutral-colored clothing for
+                                birdwatching, binoculars, sun protection, and insect repellent.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- CTA Section -->
+            <section class="w-full px-6 py-20 bg-background-light dark:bg-background-dark">
+                <div
+                    class="max-w-[1200px] mx-auto relative rounded-2xl overflow-hidden bg-primary px-6 py-16 md:px-16 text-center shadow-2xl shadow-primary/20">
+                    <!-- Decorative patterns -->
+                    <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none"
+                        style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;">
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center gap-6">
+                        <h2 class="text-3xl md:text-5xl font-black text-white leading-tight">
+                            Experience Alaotra Responsibly
+                        </h2>
+                        <p class="text-blue-50 text-lg max-w-2xl mx-auto">
+                            To protect this fragile ecosystem and ensure the best experience, we strongly recommend
+                            hiring certified local guides from ORTALMA.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 mt-4 w-full justify-center">
+                            <button
+                                class="h-12 px-8 rounded-lg bg-white text-primary hover:bg-slate-100 font-bold transition-colors shadow-lg flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined">person_search</span>
+                                Find a Certified Guide
+                            </button>
+                            <button
+                                class="h-12 px-8 rounded-lg border-2 border-white text-white hover:bg-white/10 font-bold transition-colors flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined">download</span>
+                                Download Travel Guide
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                    <div class="col-span-1 md:col-span-1 flex flex-col gap-4">
+                        <div class="flex items-center gap-2 text-slate-900 dark:text-white">
+                            <div class="size-6 text-primary">
+                                <span class="material-symbols-outlined text-3xl">travel_explore</span>
+                            </div>
+                            <span class="text-lg font-bold">ORTALMA</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                            Official Regional Tourism Office of Alaotra-Mangoro. Promoting sustainable and responsible
+                            tourism in the heart of Madagascar.
+                        </p>
+                        <div class="flex gap-4 mt-2">
+                            <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                                    class="material-symbols-outlined">public</span></a>
+                            <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                                    class="material-symbols-outlined">photo_camera</span></a>
+                            <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                                    class="material-symbols-outlined">mail</span></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-4">Discover</h4>
+                        <ul class="flex flex-col gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <li><a class="hover:text-primary transition-colors" href="#">Lac Alaotra</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Andasibe-Mantadia</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Zahamena</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Cultural Heritage</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-4">Plan Trip</h4>
+                        <ul class="flex flex-col gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <li><a class="hover:text-primary transition-colors" href="#">Accommodations</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Transport</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Local Guides</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Itineraries</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-4">Contact</h4>
+                        <ul class="flex flex-col gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <li class="flex items-start gap-2">
+                                <span class="material-symbols-outlined text-sm mt-0.5">location_on</span>
+                                <span>IMMEUBLE RESTAURANT BEZANOZANO (1è ETAGE) 514, Moramanga, Madagascar</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">call</span>
+                                <span>+261 38 09 793 35</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">email</span>
+                                <span>contact@ortalma.mg</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    class="border-t border-slate-100 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                    <p>© 2023 ORTALMA. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                        <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+                        <a class="hover:text-primary transition-colors" href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

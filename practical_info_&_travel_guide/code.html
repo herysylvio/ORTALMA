@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Practical Info &amp; Travel Guide - ORTALMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#17cf17",
+                        "primary-dark": "#12a312",
+                        "primary-light": "#e7f3e7",
+                        "background-light": "#f8fcf8",
+                        "background-dark": "#112111",
+                        "text-main": "#0e1b0e",
+                        "text-muted": "#4e974e",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "sans": ["Public Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e7f3e7;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1ead1;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-text-main dark:text-slate-100 antialiased min-h-screen flex flex-col">
+    <!-- Header / Navigation -->
+    <div
+        class="relative flex w-full flex-col bg-[#f8fcf8] dark:bg-background-dark group/design-root border-b border-[#e7f3e7] dark:border-white/10">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[1280px] flex-1">
+                    <header class="flex items-center justify-between whitespace-nowrap px-4 lg:px-0 py-3">
+                        <div class="flex items-center gap-8">
+                            <div class="flex items-center gap-4 text-text-main dark:text-white">
+                                <div class="size-8 text-primary">
+                                    <span class="material-symbols-outlined text-[32px]">travel_explore</span>
+                                </div>
+                                <h2
+                                    class="text-text-main dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">
+                                    ORTALMA</h2>
+                            </div>
+                            <div class="hidden lg:flex items-center gap-9">
+                                <a class="text-text-main dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Home</a>
+                                <a class="text-text-main dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Destinations</a>
+                                <a class="text-primary text-sm font-bold leading-normal" href="#">Practical Guide</a>
+                                <a class="text-text-main dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">News</a>
+                                <a class="text-text-main dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Contact</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button
+                                class="hidden md:flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary hover:bg-primary-dark transition-colors text-[#0e1b0e] text-sm font-bold leading-normal tracking-[0.015em]">
+                                <span class="truncate">Plan Trip</span>
+                            </button>
+                            <button class="lg:hidden text-text-main dark:text-white">
+                                <span class="material-symbols-outlined">menu</span>
+                            </button>
+                        </div>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content Wrapper -->
+    <main class="flex-1 w-full flex justify-center">
+        <div class="w-full max-w-[1280px] px-4 md:px-10 lg:px-40 py-8 lg:py-12">
+            <!-- Hero Section -->
+            <div class="relative w-full rounded-2xl overflow-hidden mb-12 shadow-sm">
+                <div class="absolute inset-0 bg-cover bg-center"
+                    data-alt="Mist rising over lush green hills of Madagascar"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAnZG7F8TW7Ux5UAiW7ZiorI6ePcbvU3_iEaPspeuiG3WwEFw14goB99j_ha1SR96eF5YbfDUfeSsf-WPGy3i1W7tQh89g_OL9oJ6puVwtf13ua_96lDlgSwuBcaz7HlycUlhc6Fr0fgulvXvDk-EZ9UyeUQ76kKkTTv2nndRtKqtxAK2780c4tuCpJaDRe8mLYW22xcbNh6eJYSfGdrLRv1x8oyfNbzv1-jORhEuvwNqs5mBgmJ-B7OAf672I8wr94SeEZByvAii54');">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-background-dark/80 to-background-dark/20 backdrop-blur-[2px]">
+                </div>
+                <div class="relative z-10 p-8 md:p-16 max-w-3xl">
+                    <span
+                        class="inline-block px-3 py-1 mb-4 rounded-full bg-primary/20 backdrop-blur-md border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">
+                        Essential Travel Info
+                    </span>
+                    <h1
+                        class="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-6">
+                        Your Practical Guide to Alaotra-Mangoro
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-200 leading-relaxed max-w-2xl">
+                        Everything you need to know for a seamless journey through Madagascar's rice bowl. From
+                        navigating the RN44 to finding the perfect eco-lodge.
+                    </p>
+                </div>
+            </div>
+            <!-- Two Column Layout -->
+            <div class="flex flex-col lg:flex-row gap-8 lg:gap-16">
+                <!-- Left Column: Main Content -->
+                <div class="flex-1 flex flex-col gap-12 lg:gap-16">
+                    <!-- Getting There Section -->
+                    <section class="scroll-mt-24" id="transport">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div
+                                class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">directions_car</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-text-main dark:text-white">Getting There &amp; Around
+                            </h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Card 1 -->
+                            <div
+                                class="group bg-white dark:bg-white/5 border border-slate-100 dark:border-white/10 rounded-xl p-5 hover:shadow-md transition-shadow">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg text-text-main dark:text-white">By Road (RN44)</h3>
+                                    <span
+                                        class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">add_road</span>
+                                </div>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                    The newly paved RN44 connects Moramanga to Ambatondrazaka. The drive offers scenic
+                                    views of the highlands.
+                                </p>
+                                <div
+                                    class="flex items-center gap-4 text-xs font-medium text-text-muted dark:text-slate-400">
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[16px]">schedule</span>
+                                        3-4 Hours
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[16px]">pin_drop</span>
+                                        From Moramanga
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div
+                                class="group bg-white dark:bg-white/5 border border-slate-100 dark:border-white/10 rounded-xl p-5 hover:shadow-md transition-shadow">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg text-text-main dark:text-white">Taxi-Brousse</h3>
+                                    <span
+                                        class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">directions_bus</span>
+                                </div>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                    Regular departures from Antananarivo (Gare Routière Maccamp) and Tamatave. A
+                                    budget-friendly authentic experience.
+                                </p>
+                                <div
+                                    class="flex items-center gap-4 text-xs font-medium text-text-muted dark:text-slate-400">
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[16px]">schedule</span>
+                                        Daily
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[16px]">payments</span>
+                                        ~25k Ar
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 3 -->
+                            <div
+                                class="group bg-white dark:bg-white/5 border border-slate-100 dark:border-white/10 rounded-xl p-5 hover:shadow-md transition-shadow md:col-span-2">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg text-text-main dark:text-white">Train (TCE Line)</h3>
+                                    <span
+                                        class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">train</span>
+                                </div>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                    The "Dia Sooa" train runs between Moramanga and Ambatondrazaka. It is slower than
+                                    the road but offers a unique perspective of the landscape inaccessible by car.
+                                </p>
+                                <div
+                                    class="flex items-center gap-4 text-xs font-medium text-text-muted dark:text-slate-400">
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                        Check Schedule
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[16px]">landscape</span>
+                                        Scenic Route
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Accommodation Section -->
+                    <section class="scroll-mt-24" id="accommodation">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div
+                                class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">hotel</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-text-main dark:text-white">Where to Stay</h2>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-white/5 border border-slate-100 dark:border-white/10 rounded-xl overflow-hidden">
+                            <div
+                                class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100 dark:divide-white/10">
+                                <!-- Budget -->
+                                <div class="p-6 flex flex-col gap-4">
+                                    <div class="flex items-center justify-between">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-text-muted dark:text-primary">Budget</span>
+                                        <span class="material-symbols-outlined text-slate-400">backpack</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-3xl font-black text-text-main dark:text-white mb-1">20k-50k
+                                        </div>
+                                        <div class="text-sm text-slate-500 dark:text-slate-400">Ar / night</div>
+                                    </div>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300">Basic guest houses and
+                                        backpacker hostels. Clean, simple amenities.</p>
+                                    <ul class="text-sm space-y-2 text-slate-600 dark:text-slate-300 mt-auto">
+                                        <li class="flex items-center gap-2"><span
+                                                class="material-symbols-outlined text-primary text-[18px]">check</span>
+                                            Shared facilities</li>
+                                        <li class="flex items-center gap-2"><span
+                                                class="material-symbols-outlined text-primary text-[18px]">check</span>
+                                            Fan only</li>
+                                    </ul>
+                                </div>
+                                <!-- Mid-Range -->
+                                <div class="p-6 flex flex-col gap-4 bg-primary/5 dark:bg-white/5">
+                                    <div class="flex items-center justify-between">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-primary">Comfort</span>
+                                        <span class="material-symbols-outlined text-slate-400">king_bed</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-3xl font-black text-text-main dark:text-white mb-1">60k-120k
+                                        </div>
+                                        <div class="text-sm text-slate-500 dark:text-slate-400">Ar / night</div>
+                                    </div>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300">Standard hotels with private
+                                        bathrooms, Wi-Fi, and breakfast options.</p>
+                                    <ul class="text-sm space-y-2 text-slate-600 dark:text-slate-300 mt-auto">
+                                        <li class="flex items-center gap-2"><span
+                                                class="material-symbols-outlined text-primary text-[18px]">check</span>
+                                            Private En-suite</li>
+                                        <li class="flex items-center gap-2"><span
+                                                class="material-symbols-outlined text-primary text-[18px]">check</span>
+                                            Hot Water</li>
+                                        <li class="flex items-center gap-2"><span
+                                                class="material-symbols-outlined text-primary text-[18px]">check</span>
+                                            AC Available</li>
+                                    </ul>
+                                </div>
+                                <!-- Eco-Luxe -->
+                                <div class="p-6 flex flex-col gap-4">
+                                    <div class="flex items-center justify-between">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-text-muted dark:text-primary">Eco-Luxe</span>
+                                        <span class="material-symbols-outlined text-slate-400">spa</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-3xl font-black text-text-main dark:text-white mb-1">150k+</div>
+                                        <div class="text-sm text-slate-500 dark:text-slate-400">Ar / night</div>
+                                    </div>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300">Premium lodges focused on
+                                        sustainability, nature immersion, and full service.</p>
+                                    <ul class="text-sm space-y-2 text-slate-600 dark:text-slate-300 mt-auto">
+                                        <li class="flex items-center gap-2"><span
+                                                class="material-symbols-outlined text-primary text-[18px]">check</span>
+                                            Lake/Nature Views</li>
+                                        <li class="flex items-center gap-2"><span
+                                                class="material-symbols-outlined text-primary text-[18px]">check</span>
+                                            Full Board</li>
+                                        <li class="flex items-center gap-2"><span
+                                                class="material-symbols-outlined text-primary text-[18px]">check</span>
+                                            Guided Tours</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Health & Climate Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Health Section -->
+                        <section class="flex flex-col gap-4" id="health">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="material-symbols-outlined text-primary text-2xl">medical_services</span>
+                                <h2 class="text-xl font-bold text-text-main dark:text-white">Health &amp; Safety</h2>
+                            </div>
+                            <div
+                                class="bg-white dark:bg-white/5 p-6 rounded-xl border border-slate-100 dark:border-white/10 h-full">
+                                <ul class="space-y-4">
+                                    <li class="flex gap-4 items-start">
+                                        <div class="mt-1 min-w-5">
+                                            <span
+                                                class="material-symbols-outlined text-red-400 text-[20px]">vaccines</span>
+                                        </div>
+                                        <div>
+                                            <span class="block font-bold text-sm text-text-main dark:text-white">Malaria
+                                                Prevention</span>
+                                            <span class="text-sm text-slate-600 dark:text-slate-300">Anti-malarial
+                                                medication is highly recommended. Use mosquito repellent, especially at
+                                                dawn and dusk.</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex gap-4 items-start">
+                                        <div class="mt-1 min-w-5">
+                                            <span
+                                                class="material-symbols-outlined text-blue-400 text-[20px]">water_drop</span>
+                                        </div>
+                                        <div>
+                                            <span class="block font-bold text-sm text-text-main dark:text-white">Water
+                                                Safety</span>
+                                            <span class="text-sm text-slate-600 dark:text-slate-300">Drink only bottled
+                                                or filtered water. Avoid ice cubes in remote areas.</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex gap-4 items-start">
+                                        <div class="mt-1 min-w-5">
+                                            <span
+                                                class="material-symbols-outlined text-yellow-500 text-[20px]">emergency</span>
+                                        </div>
+                                        <div>
+                                            <span
+                                                class="block font-bold text-sm text-text-main dark:text-white">Emergency</span>
+                                            <span class="text-sm text-slate-600 dark:text-slate-300">Dial 117 for police
+                                                or 124 for medical emergencies. The main hospital is in
+                                                Ambatondrazaka.</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </section>
+                        <!-- Climate Section -->
+                        <section class="flex flex-col gap-4" id="climate">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="material-symbols-outlined text-primary text-2xl">wb_sunny</span>
+                                <h2 class="text-xl font-bold text-text-main dark:text-white">Climate &amp; When to Go
+                                </h2>
+                            </div>
+                            <div
+                                class="bg-white dark:bg-white/5 p-6 rounded-xl border border-slate-100 dark:border-white/10 h-full flex flex-col">
+                                <p class="text-sm text-slate-600 dark:text-slate-300 mb-6">
+                                    Alaotra-Mangoro has a tropical climate. The best time to visit is during the dry
+                                    season for easier travel and wildlife viewing.
+                                </p>
+                                <div class="space-y-4 mt-auto">
+                                    <div
+                                        class="flex items-center justify-between p-3 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-800/30">
+                                        <div class="flex items-center gap-3">
+                                            <span
+                                                class="material-symbols-outlined text-green-600 dark:text-green-400">partly_cloudy_day</span>
+                                            <div>
+                                                <span class="block text-sm font-bold text-text-main dark:text-white">Dry
+                                                    Season</span>
+                                                <span class="text-xs text-slate-500 dark:text-slate-400">May -
+                                                    October</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm font-bold text-green-700 dark:text-green-300">Best
+                                            Time</span>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/10 opacity-70">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-blue-400">rainy</span>
+                                            <div>
+                                                <span class="block text-sm font-bold text-text-main dark:text-white">Wet
+                                                    Season</span>
+                                                <span class="text-xs text-slate-500 dark:text-slate-400">November -
+                                                    April</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm font-medium text-slate-500 dark:text-slate-400">Lush
+                                            Greenery</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <!-- Formalities Section -->
+                    <section class="scroll-mt-24" id="formalities">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div
+                                class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">description</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-text-main dark:text-white">Entry Formalities</h2>
+                        </div>
+                        <div
+                            class="bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-6 md:p-8">
+                            <div class="flex flex-col md:flex-row gap-8 items-start">
+                                <div class="flex-1 space-y-4">
+                                    <h3 class="font-bold text-lg text-text-main dark:text-white">Visas &amp; Documents
+                                    </h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300">
+                                        A visa is required for all foreign visitors. Visas for less than 60 days can be
+                                        obtained upon arrival at Ivato International Airport.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-800 dark:text-slate-200">
+                                            Passport Validity &gt; 6 months
+                                        </span>
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-800 dark:text-slate-200">
+                                            Return Ticket
+                                        </span>
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-800 dark:text-slate-200">
+                                            Hotel Booking
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="w-full md:w-auto flex-shrink-0">
+                                    <div
+                                        class="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-100 dark:border-yellow-800/30 rounded-lg max-w-sm">
+                                        <div class="flex items-start gap-3">
+                                            <span
+                                                class="material-symbols-outlined text-yellow-600 dark:text-yellow-400">info</span>
+                                            <p class="text-xs text-yellow-800 dark:text-yellow-200 leading-relaxed">
+                                                <strong>Tourist Tax:</strong> A small regional tax (Vignette
+                                                Touristique) may be charged at hotels. Keep your receipts.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- Right Column: Sidebar -->
+                <aside class="w-full lg:w-80 flex-shrink-0 space-y-8">
+                    <!-- Contact Card -->
+                    <div class="sticky top-8 space-y-6">
+                        <div
+                            class="bg-white dark:bg-background-dark border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden shadow-lg shadow-slate-200/50 dark:shadow-black/50">
+                            <div class="h-2 bg-primary w-full"></div>
+                            <div class="p-6 flex flex-col gap-6">
+                                <div>
+                                    <h3
+                                        class="text-lg font-bold text-text-main dark:text-white flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-primary">support_agent</span>
+                                        ORTALMA Office
+                                    </h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">
+                                        Official Tourism Board</p>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex items-start gap-3">
+                                        <div
+                                            class="size-8 rounded-lg bg-slate-50 dark:bg-white/5 flex items-center justify-center text-primary flex-shrink-0">
+                                            <span class="material-symbols-outlined text-[20px]">call</span>
+                                        </div>
+                                        <div>
+                                            <span
+                                                class="block text-xs font-bold text-slate-400 uppercase tracking-wide">Phone</span>
+                                            <a class="text-sm font-semibold text-text-main dark:text-white hover:text-primary transition-colors"
+                                                href="tel:+261380979335">+261 38 09 793 35</a>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div
+                                            class="size-8 rounded-lg bg-slate-50 dark:bg-white/5 flex items-center justify-center text-primary flex-shrink-0">
+                                            <span class="material-symbols-outlined text-[20px]">schedule</span>
+                                        </div>
+                                        <div>
+                                            <span
+                                                class="block text-xs font-bold text-slate-400 uppercase tracking-wide">Office
+                                                Hours</span>
+                                            <span class="block text-sm font-medium text-text-main dark:text-white">Mon -
+                                                Fri: 08:00 - 17:00</span>
+                                            <span class="block text-sm font-medium text-text-main dark:text-white">Sat:
+                                                08:00 - 12:00</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div
+                                            class="size-8 rounded-lg bg-slate-50 dark:bg-white/5 flex items-center justify-center text-primary flex-shrink-0">
+                                            <span class="material-symbols-outlined text-[20px]">location_on</span>
+                                        </div>
+                                        <div>
+                                            <span
+                                                class="block text-xs font-bold text-slate-400 uppercase tracking-wide">Location</span>
+                                            <span class="block text-sm font-medium text-text-main dark:text-white">Lot
+                                                123K, Independence Ave</span>
+                                            <span class="block text-sm text-slate-500 dark:text-slate-400">IMMEUBLE
+                                                RESTAURANT BEZANOZANO (1è ETAGE) 514, Moramanga, Madagascar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="border-slate-100 dark:border-white/10" />
+                                <button
+                                    class="w-full flex items-center justify-center gap-2 rounded-lg h-12 bg-primary hover:bg-primary-dark text-text-main font-bold text-sm transition-all shadow-md shadow-primary/20">
+                                    <span class="material-symbols-outlined">download</span>
+                                    Download Brochure
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Mini Map Widget -->
+                        <div
+                            class="bg-slate-200 dark:bg-white/10 rounded-xl overflow-hidden h-48 relative group cursor-pointer">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                                data-location="Madagascar Map"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDB7kM5XPng89GcOhO4DPeIhS2wweZjIlEfD5Qxm-JgFEtN4l3EiBL2sI3mL45IvPJTe_zeoQWRJCZIDayp_zSX79wXfIYcr6xbkkxGp_iNDfjxrM5FEj7QOaWbljO6UXCTc826sN_OuFFNISwRznPamWsgWMLCc9IgRqETH0LUD4kvwiZ5x7rwe_dHlVbSH6red5jKXvcL3i3i5OZ9cpYhaTwOlwcpVQpm30Pbu1A4O64f4AuETjUPbuJxYrNTtnyVdHf_ZCl4sbXC');">
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                                <button
+                                    class="bg-white/90 dark:bg-black/80 backdrop-blur px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 shadow-lg">
+                                    <span class="material-symbols-outlined text-primary text-[18px]">map</span>
+                                    View Interactive Map
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-white/10 py-12">
+        <div class="layout-container px-4 md:px-10 lg:px-40">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-2xl">travel_explore</span>
+                    <span class="font-bold text-lg text-text-main dark:text-white">ORTALMA</span>
+                </div>
+                <div class="flex gap-8 text-sm text-slate-500 dark:text-slate-400">
+                    <a class="hover:text-primary" href="#">About Us</a>
+                    <a class="hover:text-primary" href="#">Privacy Policy</a>
+                    <a class="hover:text-primary" href="#">Sitemap</a>
+                </div>
+                <div class="text-sm text-slate-400 dark:text-slate-500">
+                    © 2023 ORTALMA. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

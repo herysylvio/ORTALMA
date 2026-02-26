@@ -1,0 +1,25 @@
+# Local development
+.gemini/
+.agents/
+.agent/
+_agents/
+_agent/
+brain/
+patch.txt
+*.ps1
+process_html.py
+process_html.js
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+ORTALMA-ANIMATED/
+
+# OS files
+.DS_Store
+Thumbs.db
