@@ -1,304 +1,379 @@
 <!DOCTYPE html>
 
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Interactive Map: Explore Alaotra-Mangoro</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Carte Interactive - Explorez Alaotra-Mangoro - ORTALMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#11d411",
+                        "primary": "#17cf17",
+                        "primary-dark": "#12a312",
+                        "primary-light": "#e7f3e7",
                         "background-light": "#f8fcf8",
-                        "background-dark": "#102210",
+                        "background-dark": "#112111",
+                        "text-main": "#0e1b0e",
+                        "text-muted": "#4e974e",
                     },
                     fontFamily: {
-                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                        "display": ["Public Sans", "sans-serif"],
+                        "sans": ["Public Sans", "sans-serif"],
                     },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "2xl": "1rem",
-                        "full": "9999px"
-                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
                 },
             },
         }
     </script>
-<style>
-        .custom-scrollbar::-webkit-scrollbar {
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
             width: 6px;
         }
-        .custom-scrollbar::-webkit-scrollbar-track {
+
+        ::-webkit-scrollbar-track {
             background: transparent;
         }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: #e5e7eb;
-            border-radius: 20px;
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(23, 207, 23, 0.3);
+            border-radius: 3px;
         }
-        /* Map texture pattern */
-        .bg-map-texture {
-            background-color: #e5e9e5;
-            background-image: 
-                radial-gradient(#cfdccf 1px, transparent 1px),
-                radial-gradient(#cfdccf 1px, transparent 1px);
-            background-size: 20px 20px;
-            background-position: 0 0, 10px 10px;
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(23, 207, 23, 0.5);
+        }
+
+        /* Map specific styles */
+        .map-container {
+            height: calc(100vh - 72px);
+            /* Adjust based on header height */
         }
     </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-hidden h-screen flex flex-col">
-<!-- Top Navigation -->
-<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-b-slate-200 dark:border-b-slate-800 bg-white dark:bg-slate-900 px-6 lg:px-10 py-3 z-50 shadow-sm">
-<div class="flex items-center gap-8">
-<div class="flex items-center gap-3 text-slate-900 dark:text-white">
-<div class="size-8 text-primary">
-<span class="material-symbols-outlined !text-3xl">eco</span>
-</div>
-<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">ORTALMA</h2>
-</div>
-<div class="hidden lg:flex items-center gap-6">
-<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors text-sm font-semibold leading-normal" href="#">Home</a>
-<a class="text-primary text-sm font-bold leading-normal" href="#">Explore</a>
-<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors text-sm font-semibold leading-normal" href="#">Plan Trip</a>
-<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors text-sm font-semibold leading-normal" href="#">Language</a>
-</div>
-</div>
-<div class="flex flex-1 justify-end gap-6 items-center">
-<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
-<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 overflow-hidden focus-within:ring-2 focus-within:ring-primary/50">
-<div class="text-slate-500 flex items-center justify-center pl-3">
-<span class="material-symbols-outlined text-[20px]">search</span>
-</div>
-<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-slate-400 px-3 text-sm font-normal leading-normal" placeholder="Search places..."/>
-</div>
-</label>
-<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary hover:bg-green-500 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-lg shadow-primary/20">
-<span class="truncate">Login</span>
-</button>
-</div>
-</header>
-<!-- Main Layout -->
-<div class="flex flex-1 overflow-hidden relative">
-<!-- Sidebar -->
-<aside class="w-full md:w-96 flex-none bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col z-20 shadow-xl overflow-y-auto custom-scrollbar">
-<!-- Breadcrumbs -->
-<div class="px-6 pt-6 pb-2">
-<div class="flex flex-wrap gap-2 items-center text-xs font-medium">
-<a class="text-slate-500 hover:text-primary transition-colors" href="#">Home</a>
-<span class="text-slate-300">/</span>
-<span class="text-primary">Interactive Map</span>
-</div>
-<h1 class="text-slate-900 dark:text-white tracking-tight text-2xl font-bold leading-tight mt-3">Explore Alaotra-Mangoro</h1>
-<p class="text-slate-500 dark:text-slate-400 text-sm mt-2 leading-relaxed">
-                    Filter by interest to discover hidden gems, or plan your route through our beautiful region.
-                </p>
-</div>
-<!-- Filters -->
-<div class="px-6 py-6 border-b border-slate-100 dark:border-slate-800">
-<div class="flex items-center justify-between mb-4">
-<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Filter by Interest</h3>
-<button class="text-xs font-medium text-primary hover:text-green-600 transition-colors">Reset all</button>
-</div>
-<div class="space-y-3">
-<label class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:border-primary/30 transition-colors cursor-pointer group">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400 group-hover:bg-primary group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">forest</span>
-</div>
-<span class="text-slate-700 dark:text-slate-200 font-semibold text-sm">Nature Parks</span>
-</div>
-<input checked="" class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary/50 cursor-pointer" type="checkbox"/>
-</label>
-<label class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:border-orange-300 transition-colors cursor-pointer group">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">temple_buddhist</span>
-</div>
-<span class="text-slate-700 dark:text-slate-200 font-semibold text-sm">Historical Sites</span>
-</div>
-<input class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary/50 cursor-pointer" type="checkbox"/>
-</label>
-<label class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:border-blue-300 transition-colors cursor-pointer group">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">water_drop</span>
-</div>
-<span class="text-slate-700 dark:text-slate-200 font-semibold text-sm">Lakes &amp; Waterways</span>
-</div>
-<input checked="" class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary/50 cursor-pointer" type="checkbox"/>
-</label>
-<label class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 hover:border-yellow-300 transition-colors cursor-pointer group">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center text-yellow-600 dark:text-yellow-400 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">hotel_class</span>
-</div>
-<span class="text-slate-700 dark:text-slate-200 font-semibold text-sm">Eco-Luxe Stays</span>
-</div>
-<input class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary/50 cursor-pointer" type="checkbox"/>
-</label>
-</div>
-</div>
-<!-- Route Planner -->
-<div class="px-6 py-6">
-<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-4">Route Planner</h3>
-<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800 relative">
-<!-- Connector line -->
-<div class="absolute left-[29px] top-[40px] bottom-[86px] w-0.5 border-l-2 border-dashed border-slate-300 dark:border-slate-600 z-0"></div>
-<div class="relative z-10 space-y-3">
-<div class="flex items-center gap-3">
-<div class="w-3 h-3 rounded-full border-2 border-primary bg-white box-content shadow-sm"></div>
-<input class="w-full text-sm bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-md focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Start location" type="text" value="Moramanga"/>
-</div>
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-primary text-[18px] -ml-[3px]">location_on</span>
-<input class="w-full text-sm bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-md focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Destination" type="text" value="Ambatondrazaka"/>
-</div>
-</div>
-<div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
-<div class="flex justify-between items-center text-sm mb-3">
-<span class="text-slate-500">Distance:</span>
-<span class="font-bold text-slate-900 dark:text-white">156 km</span>
-</div>
-<div class="flex justify-between items-center text-sm mb-4">
-<span class="text-slate-500">Est. Time:</span>
-<span class="font-bold text-slate-900 dark:text-white">3h 20m</span>
-</div>
-<button class="w-full py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-lg text-sm font-bold hover:bg-slate-700 dark:hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
-<span class="material-symbols-outlined text-[18px]">directions_car</span>
-                            Start Navigation
-                        </button>
-</div>
-</div>
-</div>
-</aside>
-<!-- Map Area -->
-<main class="flex-1 relative bg-map-texture overflow-hidden h-full w-full">
-<!-- Map Base Image (Simulated) -->
-<div class="absolute inset-0 bg-cover bg-center opacity-80 mix-blend-multiply pointer-events-none" data-alt="Topographic map texture showing terrain of Madagascar region" data-location="Madagascar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0GNNQ4PGejoeXfXbsnbmS5szlRhhkn8ZCm5U3kr4cV10_iN01Pbbq1ZPJ0HAX0v6vwU7oRDI5ORQaNG8qOT9g-hNyi20YL9wMgdSi1QeSPtOjcV1aIyMdKiVVaHQBDGuUt5fa-1Usg8hjdE--y6ieZfZwZv_aBzHsr6knGXdgORuuOE8NVohvKLsrZgC6DHG-UBjQD3nzUsX9S0EEYjLsQTlKxDp0nc-Q54-s53NyhE7DW_dMSM0vMWEiMhQcJVTKrxSRV0T_HEz9'); filter: grayscale(20%) sepia(10%);">
-</div>
-<!-- Map Controls -->
-<div class="absolute top-6 right-6 flex flex-col gap-2 z-10">
-<button class="w-10 h-10 bg-white dark:bg-slate-800 rounded-lg shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-slate-50 transition-colors">
-<span class="material-symbols-outlined">add</span>
-</button>
-<button class="w-10 h-10 bg-white dark:bg-slate-800 rounded-lg shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-slate-50 transition-colors">
-<span class="material-symbols-outlined">remove</span>
-</button>
-<div class="h-2"></div>
-<button class="w-10 h-10 bg-white dark:bg-slate-800 rounded-lg shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-slate-50 transition-colors">
-<span class="material-symbols-outlined">my_location</span>
-</button>
-</div>
-<!-- Pins on Map -->
-<!-- Pin 1: Nature Park (Zahamena) -->
-<div class="absolute top-[30%] left-[45%] transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-10">
-<div class="relative">
-<div class="w-10 h-10 bg-primary rounded-full shadow-lg border-2 border-white flex items-center justify-center text-white transform transition-transform group-hover:scale-110 group-hover:-translate-y-1">
-<span class="material-symbols-outlined text-[20px]">forest</span>
-</div>
-<div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 whitespace-nowrap bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded text-xs font-bold text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                        Zahamena National Park
+
+<body
+    class="bg-background-light dark:bg-background-dark text-text-main dark:text-slate-100 antialiased h-screen flex flex-col overflow-hidden">
+
+    <!-- Header / Navigation (Slimmer version for map view) -->
+    <header
+        class="flex-shrink-0 z-50 bg-white dark:bg-background-dark border-b border-slate-200 dark:border-white/10 shadow-sm relative">
+        <div class="px-4 lg:px-8 flex items-center justify-between h-[72px]">
+            <div class="flex items-center gap-6">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="size-8 text-primary transition-transform group-hover:scale-110">
+                        <span class="material-symbols-outlined text-[32px]">travel_explore</span>
                     </div>
-</div>
-</div>
-<!-- Pin 2: Lake (Lac Alaotra) - ACTIVE STATE -->
-<div class="absolute top-[50%] left-[35%] transform -translate-x-1/2 -translate-y-1/2 z-20">
-<!-- Pulse Effect -->
-<div class="absolute inset-0 bg-blue-500 rounded-full animate-ping opacity-20 w-12 h-12 -ml-1 -mt-1"></div>
-<div class="relative cursor-pointer">
-<div class="w-10 h-10 bg-blue-500 rounded-full shadow-xl border-2 border-white flex items-center justify-center text-white transform scale-110">
-<span class="material-symbols-outlined text-[20px]">water_drop</span>
-</div>
-</div>
-<!-- Active Popup Card -->
-<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-72 bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-700 overflow-hidden animate-in fade-in zoom-in duration-300 origin-bottom">
-<div class="h-32 w-full relative">
-<img alt="Scenic view of Lake Alaotra at sunset with calm waters" class="w-full h-full object-cover" data-alt="Scenic view of Lake Alaotra at sunset with calm waters" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoxxOWYIVxSgs5a2GTFB-MO8b6vALyPo4Gofo8mXONI11SELRXrLw8fE2PQVVW5AUH82sZ7u_qSla5HtZJtPJqMKs153RXVN9X2dH3mfXsPmhT91783P0_ecUxxaCg2URIhedVJNZyS75a2Jv0wByj7mxtaLS23Ap-pkXEb3rncBNnTt6_EJCOaHha-a72I9EDwBZ3S3kGy0lfG0COY53nG0yfGB7OlV4E2Nfno8LWlDe3I0kDhE5xhQluFq1n0rCl9ayFNQqCkqNb"/>
-<div class="absolute top-2 right-2 bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Lake</div>
-</div>
-<div class="p-4">
-<h3 class="font-bold text-lg text-slate-900 dark:text-white leading-tight">Lake Alaotra</h3>
-<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-3 line-clamp-2">
-                            The largest lake in Madagascar, home to the rare Bandro lemur and vast rice fields.
+                    <h1 class="text-text-main dark:text-white font-bold text-xl tracking-tight hidden sm:block">ORTALMA
+                    </h1>
+                </a>
+
+                <div class="hidden md:flex items-center gap-6 ml-4 pl-4 border-l border-slate-200 dark:border-white/10">
+                    <a class="text-text-main dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                        href="#">Accueil</a>
+                    <a class="text-text-main dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                        href="#">Destinations</a>
+                    <a class="text-primary text-sm font-bold" href="#">Carte</a>
+                </div>
+            </div>
+
+            <!-- Search Bar in Header -->
+            <div class="hidden lg:flex flex-1 max-w-md mx-8 relative">
+                <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                    <span class="material-symbols-outlined text-slate-400">search</span>
+                </div>
+                <input type="text" placeholder="Rechercher des parcs, hôtels, villes..."
+                    class="w-full h-10 pl-10 pr-4 bg-slate-100 dark:bg-white/5 border border-transparent focus:border-primary focus:bg-white dark:focus:bg-white/10 rounded-full text-sm text-text-main dark:text-white placeholder-slate-500 dark:placeholder-slate-400 transition-all outline-none" />
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button
+                    class="lg:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 text-text-main dark:text-white transition-colors">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <button
+                    class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 text-text-main dark:text-white transition-colors">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Map Area Layout -->
+    <main class="flex-1 w-full flex relative overflow-hidden h-full">
+
+        <!-- Sidebar Panel (Filters & Results) -->
+        <aside
+            class="hidden lg:flex flex-col w-[380px] h-full bg-white dark:bg-[#152815] border-r border-slate-200 dark:border-white/10 shadow-xl z-20 flex-shrink-0 relative">
+
+            <div class="p-5 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5">
+                <h2 class="font-bold text-lg text-text-main dark:text-white mb-4">Explorer Alaotra-Mangoro</h2>
+
+                <!-- Category Filters (Horizontal Scroll) -->
+                <div class="flex overflow-x-auto pb-2 -mx-2 px-2 gap-2 hide-scrollbar">
+                    <button
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary text-white text-xs font-bold whitespace-nowrap shadow-sm shadow-primary/30">
+                        <span class="material-symbols-outlined text-[16px]">all_inclusive</span> Tous
+                    </button>
+                    <button
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-300 hover:border-primary hover:text-primary transition-colors text-xs font-medium whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[16px]">park</span> Parcs
+                    </button>
+                    <button
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-300 hover:border-primary hover:text-primary transition-colors text-xs font-medium whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[16px]">hotel</span> Hôtels
+                    </button>
+                    <button
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-300 hover:border-primary hover:text-primary transition-colors text-xs font-medium whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[16px]">restaurant</span> Restauration
+                    </button>
+                    <button
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-300 hover:border-primary hover:text-primary transition-colors text-xs font-medium whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[16px]">train</span> Transport
+                    </button>
+                </div>
+            </div>
+
+            <!-- List View (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4">
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 px-1">Lieux Phares</h3>
+
+                <!-- Result Item 1 -->
+                <div
+                    class="group relative bg-white dark:bg-[#112111] rounded-xl border border-slate-200 dark:border-white/10 overflow-hidden hover:border-primary hover:shadow-lg transition-all cursor-pointer">
+                    <div class="h-32 bg-cover bg-center"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAnZG7F8TW7Ux5UAiW7ZiorI6ePcbvU3_iEaPspeuiG3WwEFw14goB99j_ha1SR96eF5YbfDUfeSsf-WPGy3i1W7tQh89g_OL9oJ6puVwtf13ua_96lDlgSwuBcaz7HlycUlhc6Fr0fgulvXvDk-EZ9UyeUQ76kKkTTv2nndRtKqtxAK2780c4tuCpJaDRe8mLYW22xcbNh6eJYSfGdrLRv1x8oyfNbzv1-jORhEuvwNqs5mBgmJ-B7OAf672I8wr94SeEZByvAii54');">
+                        <div
+                            class="absolute top-2 right-2 bg-white/90 dark:bg-black/70 backdrop-blur px-2 py-1 rounded text-xs font-bold text-text-main dark:text-white flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px] text-green-500">park</span> Parc
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4
+                            class="font-bold text-text-main dark:text-white text-base mb-1 group-hover:text-primary transition-colors">
+                            Parc National d'Andasibe-Mantadia</h4>
+                        <div class="flex items-center gap-1 text-xs text-slate-500 mb-2">
+                            <span class="material-symbols-outlined text-[14px]">location_on</span>
+                            <span>Près de Moramanga (RN2)</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">Foyer du lémurien Indri.
+                            L'une des réserves forestières les plus accessibles et les plus populaires de Madagascar.
                         </p>
-<button class="w-full py-2 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1 group">
-                            View Details 
-                            <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
-</button>
-</div>
-<!-- Triangle pointer -->
-<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white dark:bg-slate-800 transform rotate-45 border-r border-b border-slate-100 dark:border-slate-700"></div>
-</div>
-</div>
-<!-- Pin 3: Historical Site -->
-<div class="absolute top-[60%] left-[55%] transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-10">
-<div class="relative">
-<div class="w-8 h-8 bg-orange-500 rounded-full shadow-lg border-2 border-white flex items-center justify-center text-white transform transition-transform group-hover:scale-110 group-hover:-translate-y-1">
-<span class="material-symbols-outlined text-[16px]">temple_buddhist</span>
-</div>
-<div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 whitespace-nowrap bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded text-xs font-bold text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                        Royal Palace Ruins
                     </div>
-</div>
-</div>
-<!-- Pin 4: Accommodation -->
-<div class="absolute top-[40%] left-[60%] transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-10">
-<div class="relative">
-<div class="w-8 h-8 bg-yellow-500 rounded-full shadow-lg border-2 border-white flex items-center justify-center text-white transform transition-transform group-hover:scale-110 group-hover:-translate-y-1">
-<span class="material-symbols-outlined text-[16px]">hotel_class</span>
-</div>
-<div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 whitespace-nowrap bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded text-xs font-bold text-slate-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                        Vakona Forest Lodge
+                </div>
+
+                <!-- Result Item 2 -->
+                <div
+                    class="group relative bg-white dark:bg-[#112111] rounded-xl border border-slate-200 dark:border-white/10 overflow-hidden hover:border-primary hover:shadow-lg transition-all cursor-pointer">
+                    <div class="h-32 bg-cover bg-center"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAnZG7F8TW7Ux5UAiW7ZiorI6ePcbvU3_iEaPspeuiG3WwEFw14goB99j_ha1SR96eF5YbfDUfeSsf-WPGy3i1W7tQh89g_OL9oJ6puVwtf13ua_96lDlgSwuBcaz7HlycUlhc6Fr0fgulvXvDk-EZ9UyeUQ76kKkTTv2nndRtKqtxAK2780c4tuCpJaDRe8mLYW22xcbNh6eJYSfGdrLRv1x8oyfNbzv1-jORhEuvwNqs5mBgmJ-B7OAf672I8wr94SeEZByvAii54');">
+                        <div
+                            class="absolute top-2 right-2 bg-white/90 dark:bg-black/70 backdrop-blur px-2 py-1 rounded text-xs font-bold text-text-main dark:text-white flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px] text-blue-500">water</span> Lac
+                        </div>
                     </div>
-</div>
-</div>
-<!-- Pin 5: Start Point (Route) -->
-<div class="absolute top-[75%] left-[25%] transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-10">
-<div class="relative flex flex-col items-center">
-<div class="bg-slate-900 text-white px-2 py-1 rounded text-[10px] font-bold mb-1 shadow-md">Start</div>
-<div class="w-4 h-4 bg-white rounded-full shadow-md border-[3px] border-slate-900"></div>
-</div>
-</div>
-<!-- Route Path Line (SVG Overlay) -->
-<svg class="absolute inset-0 pointer-events-none w-full h-full z-0 overflow-visible">
-<defs>
-<lineargradient id="routeGradient" x1="0%" x2="100%" y1="0%" y2="0%">
-<stop offset="0%" style="stop-color:#0f172a;stop-opacity:1"></stop>
-<stop offset="100%" style="stop-color:#11d411;stop-opacity:1"></stop>
-</lineargradient>
-</defs>
-<!-- Simple curve connecting start (approx 25% 75%) to end/active (approx 35% 50%) -->
-<path class="drop-shadow-md opacity-80" d="M 250 550 Q 300 450 480 380" fill="none" stroke="url(#routeGradient)" stroke-dasharray="8 4" stroke-linecap="round" stroke-width="4"></path>
-</svg>
-</main>
-<!-- Legend Overlay (Bottom Right) -->
-<div class="absolute bottom-6 right-6 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-3 rounded-lg shadow-lg border border-slate-200 dark:border-slate-700 z-10 hidden md:block">
-<div class="flex items-center gap-4 text-xs font-medium text-slate-600 dark:text-slate-300">
-<div class="flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-                    Parks
+                    <div class="p-4">
+                        <h4
+                            class="font-bold text-text-main dark:text-white text-base mb-1 group-hover:text-primary transition-colors">
+                            Lac Alaotra</h4>
+                        <div class="flex items-center gap-1 text-xs text-slate-500 mb-2">
+                            <span class="material-symbols-outlined text-[14px]">location_on</span>
+                            <span>Ambatondrazaka</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">Le plus grand lac de
+                            Madagascar, entouré de vastes rizières. Habitat essentiel pour la faune endémique des zones
+                            humides.</p>
+                    </div>
                 </div>
-<div class="flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
-                    History
+
+                <!-- Result Item 3 -->
+                <div
+                    class="group relative bg-white dark:bg-[#112111] rounded-xl border border-slate-200 dark:border-white/10 overflow-hidden hover:border-primary hover:shadow-lg transition-all cursor-pointer">
+                    <div class="h-32 bg-slate-200 dark:bg-white/5 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[48px] text-slate-400">landscape</span>
+                        <div
+                            class="absolute top-2 right-2 bg-white/90 dark:bg-black/70 backdrop-blur px-2 py-1 rounded text-xs font-bold text-text-main dark:text-white flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px] text-primary">signpost</span> Ville
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4
+                            class="font-bold text-text-main dark:text-white text-base mb-1 group-hover:text-primary transition-colors">
+                            Moramanga</h4>
+                        <div class="flex items-center gap-1 text-xs text-slate-500 mb-2">
+                            <span class="material-symbols-outlined text-[14px]">location_on</span>
+                            <span>Carrefour Routier (RN2/RN44)</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">Carrefour historique et porte
+                            d'entrée de la région Alaotra-Mangoro. Visitez le musée de la Gendarmerie.</p>
+                    </div>
                 </div>
-<div class="flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-                    Lakes
+            </div>
+
+            <!-- Collapse Button -->
+            <button
+                class="absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-16 bg-white dark:bg-[#152815] border border-slate-200 dark:border-white/10 rounded-r-xl shadow-md flex items-center justify-center text-slate-400 hover:text-primary z-50 transition-colors">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+        </aside>
+
+        <!-- Map Container Area -->
+        <div class="flex-1 h-full bg-[#E5E3DF] dark:bg-[#242f3e] relative">
+
+            <!-- Map Placeholder implementation (Mockup) -->
+            <!-- In a real implementation, this would be a Mapbox GL JS or Leaflet div container -->
+            <div class="absolute inset-0 z-0">
+                <!-- Map Tiles Placeholder Image -->
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB7kM5XPng89GcOhO4DPeIhS2wweZjIlEfD5Qxm-JgFEtN4l3EiBL2sI3mL45IvPJTe_zeoQWRJCZIDayp_zSX79wXfIYcr6xbkkxGp_iNDfjxrM5FEj7QOaWbljO6UXCTc826sN_OuFFNISwRznPamWsgWMLCc9IgRqETH0LUD4kvwiZ5x7rwe_dHlVbSH6red5jKXvcL3i3i5OZ9cpYhaTwOlwcpVQpm30Pbu1A4O64f4AuETjUPbuJxYrNTtnyVdHf_ZCl4sbXC"
+                    alt="Map Base"
+                    class="w-full h-full object-cover opacity-50 dark:opacity-30 mix-blend-multiply dark:mix-blend-screen" />
+            </div>
+
+            <!-- Floating Map Controls -->
+            <div class="absolute right-4 bottom-8 flex flex-col gap-2 z-10">
+                <div
+                    class="bg-white dark:bg-[#152815] rounded-xl shadow-lg border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col">
+                    <button
+                        class="size-10 flex items-center justify-center text-text-main dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors border-b border-slate-200 dark:border-white/10">
+                        <span class="material-symbols-outlined">add</span>
+                    </button>
+                    <button
+                        class="size-10 flex items-center justify-center text-text-main dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+                        <span class="material-symbols-outlined">remove</span>
+                    </button>
                 </div>
-<div class="flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
-                    Stays
+                <button
+                    class="size-10 bg-white dark:bg-[#152815] rounded-xl shadow-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-text-main dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined">my_location</span>
+                </button>
+                <div
+                    class="bg-white dark:bg-[#152815] rounded-xl shadow-lg border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col mt-2">
+                    <button
+                        class="size-10 flex items-center justify-center text-text-main dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors tooltip-trigger relative group">
+                        <span class="material-symbols-outlined">layers</span>
+                        <div
+                            class="absolute right-full mr-2 px-2 py-1 bg-black text-white text-xs rounded opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap transition-opacity">
+                            Changer Couche de Carte
+                        </div>
+                    </button>
                 </div>
-</div>
-</div>
-</div>
-</body></html>
+            </div>
+
+            <!-- Map Markers (Mockup Elements positioned absolutely) -->
+
+            <!-- Marker: Andasibe -->
+            <div class="absolute top-[45%] left-[30%] z-20 group cursor-pointer"
+                style="transform: translate(-50%, -100%);">
+                <!-- Info Window (hidden by default, shown on hover/click) -->
+                <div
+                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-white dark:bg-background-dark rounded-xl shadow-xl border border-slate-200 dark:border-white/10 p-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all scale-95 group-hover:scale-100 origin-bottom">
+                    <h5 class="font-bold text-sm text-text-main dark:text-white leading-tight mb-1">Parc National
+                        d'Andasibe</h5>
+                    <p class="text-xs text-slate-500 line-clamp-2">Lémuriens Indri &amp; Forêt Tropicale</p>
+                </div>
+
+                <!-- Pin icon -->
+                <div class="relative flex items-center justify-center">
+                    <div class="absolute -inset-1 rounded-full bg-primary/30 animate-ping"></div>
+                    <div
+                        class="w-8 h-8 bg-primary rounded-full shadow-md flex items-center justify-center text-white border-2 border-white relative z-10 transition-transform group-hover:scale-110 group-hover:bg-primary-dark">
+                        <span class="material-symbols-outlined text-[18px]">park</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marker: Moramanga -->
+            <div class="absolute top-[50%] left-[25%] z-20 group cursor-pointer"
+                style="transform: translate(-50%, -100%);">
+                <div
+                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-40 bg-white dark:bg-background-dark rounded-xl shadow-xl border border-slate-200 dark:border-white/10 p-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all scale-95 group-hover:scale-100 origin-bottom">
+                    <h5 class="font-bold text-sm text-text-main dark:text-white leading-tight mb-1">Moramanga</h5>
+                    <p class="text-xs text-slate-500">Ville Carrefour</p>
+                </div>
+                <div
+                    class="w-6 h-6 bg-slate-800 dark:bg-slate-200 rounded-full shadow-md flex items-center justify-center text-white dark:text-black border-[1.5px] border-white dark:border-black transition-transform group-hover:scale-110">
+                    <span class="material-symbols-outlined text-[14px]">signpost</span>
+                </div>
+            </div>
+
+            <!-- Marker: Ambatondrazaka (Lake Alaotra) -->
+            <div class="absolute top-[20%] left-[45%] z-20 group cursor-pointer"
+                style="transform: translate(-50%, -100%);">
+                <div
+                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-white dark:bg-background-dark rounded-xl shadow-xl border border-slate-200 dark:border-white/10 p-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all scale-95 group-hover:scale-100 origin-bottom">
+                    <h5 class="font-bold text-sm text-text-main dark:text-white leading-tight mb-1">Ambatondrazaka</h5>
+                    <p class="text-xs text-slate-500">Capitale du Lac Alaotra</p>
+                </div>
+                <div
+                    class="w-8 h-8 bg-blue-500 rounded-full shadow-md flex items-center justify-center text-white border-2 border-white transition-transform group-hover:scale-110 group-hover:bg-blue-600">
+                    <span class="material-symbols-outlined text-[18px]">water</span>
+                </div>
+            </div>
+
+            <!-- Route Line Mockup (SVG) -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10"
+                style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">
+                <!-- RN2 approximated path -->
+                <path d="M 100,600 Q 200,550 250,500 T 350,450" fill="none" stroke="#eab308" stroke-width="4"
+                    stroke-dasharray="8,4" class="opacity-80" />
+                <text x="150" y="560" fill="#eab308" font-size="12" font-weight="bold" font-family="sans-serif"
+                    class="bg-white px-1">RN2</text>
+
+                <!-- RN44 approximated path -->
+                <path d="M 250,500 Q 300,400 400,250 T 450,200" fill="none" stroke="#f97316" stroke-width="4"
+                    stroke-dasharray="8,4" class="opacity-80" />
+                <text x="360" y="320" fill="#f97316" font-size="12" font-weight="bold"
+                    font-family="sans-serif">RN44</text>
+            </svg>
+        </div>
+
+        <!-- Mobile Bottom Sheet / Filter Bar -->
+        <div
+            class="lg:hidden absolute bottom-0 left-0 right-0 z-30 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-white/10 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.1)] transition-transform duration-300 transform translate-y-[calc(100%-64px)] hover:translate-y-0 pb-safe">
+            <!-- Drag Handle Area -->
+            <div class="h-16 flex items-center justify-between px-4 border-b border-transparent cursor-pointer">
+                <span class="text-sm font-bold text-text-main dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">explore</span> Explorer la Carte
+                </span>
+                <span class="material-symbols-outlined text-slate-400">expand_less</span>
+                <!-- Centered pill for dragging cue -->
+                <div
+                    class="absolute left-1/2 top-2 -translate-x-1/2 w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600">
+                </div>
+            </div>
+
+            <!-- Content of Mobile Sheet -->
+            <div class="p-4 h-64 overflow-y-auto">
+                <div class="flex overflow-x-auto pb-4 -mx-4 px-4 gap-2 hide-scrollbar">
+                    <button
+                        class="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-white text-sm font-bold">Tous</button>
+                    <button
+                        class="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-300 text-sm">Parcs</button>
+                    <button
+                        class="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-300 text-sm">Hôtels</button>
+                </div>
+                <p class="text-xs text-center mt-8 text-slate-500">Balayez vers le haut pour voir la liste des lieux</p>
+            </div>
+        </div>
+
+    </main>
+</body>
+
+</html>

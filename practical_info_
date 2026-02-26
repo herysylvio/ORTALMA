@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#167c92",
+                        "accent-sand": "#e8ca95",
+                        "accent-red": "#a12c20",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#111e21",
+                    },
+                    fontFamily: {
+                        "display": ["Outfit", "Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>ORTALMA Guide Pratique</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-sans text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<header class="sticky top-0 z-50 flex items-center bg-white/90 dark:bg-background-dark/90 backdrop-blur-md p-4 border-b border-primary/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">arrow_back</span>
+<h2 class="text-primary font-display font-bold text-lg leading-tight">ORTALMA</h2>
+</div>
+</header>
+<main class="flex-1">
+<section class="@container">
+<div class="relative h-64 w-full overflow-hidden flex flex-col justify-end">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Scenic paved road through lush Madagascar landscape" style='background-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxt58X7pY8GZNVXulb3tiWQ_L9iT0V1nEotRcz5n-k7MPGRD4pfjrBp3AiUb5fOaeLS6yM-vAuH2SC246s_IwUyVDzYbOCfsyFXqktWHwutt-duQjtSNQD5wxhSVLs8Pi3-aAIWkSSs-CNRDh-mBhRb7MZEnmxtov4cXt4Dgg9hWS2o7lXrS11xthRRxJA6z2gA9xBQEnMNj8XXnOr2p6mz-ck_-cKjYDHaHOQXoiYcy4qFwXZ6pOixnDDtkXbQ5oh_omgBH-kRn0");'>
+</div>
+<div class="relative p-6 text-white">
+<h1 class="font-display text-3xl font-bold mb-2">Guide Pratique</h1>
+<p class="text-white/90 text-sm font-medium">Tout ce qu'il faut savoir pour préparer votre voyage</p>
+</div>
+</div>
+</section>
+<nav class="sticky top-[60px] z-40 bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800">
+<div class="flex overflow-x-auto no-scrollbar px-4 gap-6">
+<a class="flex flex-col items-center justify-center border-b-2 border-primary text-primary py-4 shrink-0" href="#">
+<span class="text-sm font-bold">Transport</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 py-4 shrink-0" href="#">
+<span class="text-sm font-bold">Hébergement</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 py-4 shrink-0" href="#">
+<span class="text-sm font-bold">Formalités</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 py-4 shrink-0" href="#">
+<span class="text-sm font-bold">Santé</span>
+</a>
+</div>
+</nav>
+<div class="p-4 space-y-4">
+<div class="bg-white dark:bg-slate-900/50 p-4 rounded-xl border border-primary/10 shadow-sm flex gap-4 items-start">
+<div class="bg-primary/10 p-3 rounded-lg text-primary">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<h3 class="font-display font-bold text-slate-900 dark:text-white mb-1">En Voiture</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Rejoignez Moramanga via la RN2 depuis Antananarivo (environ 3h). Route goudronnée en bon état.
+                        </p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900/50 p-4 rounded-xl border border-primary/10 shadow-sm flex gap-4 items-start">
+<div class="bg-primary/10 p-3 rounded-lg text-primary">
+<span class="material-symbols-outlined">directions_bus</span>
+</div>
+<div>
+<h3 class="font-display font-bold text-slate-900 dark:text-white mb-1">En Taxi-Brousse</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Départs quotidiens depuis la gare routière d'Antananarivo (Maccamp) vers Moramanga et Ambatondrazaka.
+                        </p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900/50 p-4 rounded-xl border border-primary/10 shadow-sm flex gap-4 items-start">
+<div class="bg-primary/10 p-3 rounded-lg text-primary">
+<span class="material-symbols-outlined">train</span>
+</div>
+<div>
+<h3 class="font-display font-bold text-slate-900 dark:text-white mb-1">En Train (TCE)</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            La ligne TCE relie Moramanga à Ambatondrazaka via le train Dia Sooa. Une expérience authentique.
+                        </p>
+</div>
+</div>
+</div>
+<section class="p-4 mt-4">
+<h2 class="font-display text-xl font-bold mb-4 text-slate-900 dark:text-white">Questions Fréquentes</h2>
+<div class="space-y-3">
+<details class="group bg-white dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-800" open="">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none">
+<span class="font-semibold text-sm">Quand partir ?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-4 pb-4 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">
+                            La meilleure période s'étend d'Avril à Novembre, correspondant à la saison sèche.
+                        </div>
+</details>
+<details class="group bg-white dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-800">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none">
+<span class="font-semibold text-sm">Faut-il un visa ?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-4 pb-4 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">
+                            Oui, un visa touristique est nécessaire. Il peut être obtenu à l'arrivée à l'aéroport ou en ligne.
+                        </div>
+</details>
+<details class="group bg-white dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-800">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none">
+<span class="font-semibold text-sm">Quelles langues sont parlées ?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-4 pb-4 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">
+                            Le Malgache est la langue nationale, et le Français est largement utilisé dans l'administration et le tourisme.
+                        </div>
+</details>
+</div>
+</section>
+<section class="m-4 p-6 rounded-2xl bg-accent-sand flex flex-col items-center text-center gap-4">
+<div class="space-y-1">
+<h3 class="font-display font-bold text-slate-900 text-lg">Une question spécifique ?</h3>
+<p class="text-slate-800 font-bold text-xl">+261 38 09 793 35</p>
+</div>
+<button class="bg-accent-red text-white font-bold py-3 px-8 rounded-full shadow-lg hover:opacity-90 transition-opacity">
+                    Nous écrire
+                </button>
+</section>
+</main>
+<footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark pb-8 pt-2">
+<div class="flex justify-around items-center px-4">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Accueil</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">book</span>
+<span class="text-[10px] font-medium">Guide</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-[10px] font-medium">Carte</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profil</span>
+</a>
+</div>
+</footer>
+</div>
+</body></html>

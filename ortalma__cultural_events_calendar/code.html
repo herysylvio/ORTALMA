@@ -1,36 +1,34 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>ORTALMA: Cultural Events Calendar</title>
+    <title>Calendrier des Événements Culturels - ORTALMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#11d411",
-                        "primary-dark": "#0da50d",
-                        "secondary": "#d4af37", // Ocre/Gold for highlights
-                        "background-light": "#f6f8f6",
-                        "background-dark": "#102210",
-                        "text-main": "#0d1b0d",
-                        "text-muted": "#4c9a4c",
+                        "primary": "#17cf17",
+                        "primary-dark": "#12a312",
+                        "primary-light": "#e7f3e7",
+                        "background-light": "#f8fcf8",
+                        "background-dark": "#112111",
+                        "text-main": "#0e1b0e",
+                        "text-muted": "#4e974e",
                     },
                     fontFamily: {
-                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                        "display": ["Public Sans", "sans-serif"],
+                        "sans": ["Public Sans", "sans-serif"],
                     },
                     borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
                 },
@@ -38,613 +36,424 @@
         }
     </script>
     <style>
-        /* Custom scrollbar for horizontal sections */
-        .scrollbar-hide::-webkit-scrollbar {
-            display: none;
+        body {
+            font-family: 'Public Sans', sans-serif;
         }
 
-        .scrollbar-hide {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e7f3e7;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1ead1;
         }
     </style>
 </head>
 
 <body
-    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
-    <!-- Top Navigation -->
-    <header
-        class="sticky top-0 z-50 w-full border-b border-primary/10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md">
-        <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <span class="material-symbols-outlined text-2xl">travel_explore</span>
-                </div>
-                <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">ORTALMA</h1>
-            </div>
-            <nav class="hidden md:flex items-center gap-8">
-                <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
-                    href="#">Home</a>
-                <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
-                    href="#">Explore</a>
-                <a class="text-sm font-bold text-primary" href="#">Events</a>
-                <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
-                    href="#">Plan Your Trip</a>
-                <a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
-                    href="#">Contact</a>
-            </nav>
-            <button
-                class="hidden sm:flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-white transition-transform hover:scale-105 hover:bg-primary-dark">
-                Book Now
-            </button>
-            <button class="md:hidden p-2 text-slate-900 dark:text-white">
-                <span class="material-symbols-outlined">menu</span>
-            </button>
-        </div>
-    </header>
-    <main class="flex-grow">
-        <!-- Hero Section -->
-        <section class="relative h-[60vh] w-full overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                data-alt="Vibrant Madagascar landscape with lush green rice terraces"
-                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZE091pSLzUo49xnXze0Bb0mQhxgXCBjs6_XN9c5Ed_Y_wLLXhJTZLP1J1NPhEGsXwOlwq_Mt0A22KVERiq4OvMekpTxTdQwCmFBSGoj_ftDhRM3n-tKrtHGrE2U7UT04b7lBMvmKMQOohwsw7_Ocl-j7ot7cjVFQAieUQ_QO8xQMvwG1Fb7aTnNhRKoTweXBhjiEgyJSftmITJwSQsY_RGpO-HgOTQYUQZeuhJs2-ZOOYkg-G3Xn_FGltaVPKcOZp96oPBFm0cUEW');">
-            </div>
-            <div
-                class="absolute inset-0 bg-gradient-to-r from-background-dark/80 via-background-dark/50 to-transparent">
-            </div>
-            <div class="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4 sm:px-6 lg:px-8">
-                <span
-                    class="mb-4 inline-flex w-fit items-center rounded-full bg-primary/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary backdrop-blur-sm border border-primary/30">
-                    Official 2024 Agenda
-                </span>
-                <h2
-                    class="max-w-3xl text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
-                    Rhythms of <br /> <span class="text-primary">Alaotra-Mangoro</span>
-                </h2>
-                <p class="mt-6 max-w-2xl text-lg text-slate-200 sm:text-xl font-light">
-                    Immerse yourself in the vibrant cultural tapestry of Madagascar. From traditional harvest festivals
-                    to the sacred Famadihana ceremonies.
-                </p>
-                <div class="mt-10 flex flex-wrap gap-4">
-                    <button
-                        class="flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-base font-bold text-white transition-all hover:bg-primary-dark shadow-lg shadow-primary/30">
-                        View Calendar
-                    </button>
-                    <button
-                        class="flex h-12 items-center justify-center rounded-lg border border-white/20 bg-white/10 px-8 text-base font-bold text-white backdrop-blur-md transition-all hover:bg-white/20">
-                        <span class="material-symbols-outlined mr-2 text-xl">download</span>
-                        Download Guide
-                    </button>
-                </div>
-            </div>
-        </section>
-        <!-- Main Content Container -->
-        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <!-- Controls & Filters -->
-            <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <div>
-                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Upcoming Events</h3>
-                    <p class="mt-2 text-slate-500 dark:text-slate-400">Discover festivals, fairs, and ceremonies across
-                        the region.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-4">
-                    <!-- Location Filter -->
-                    <div class="relative group">
-                        <select
-                            class="h-10 w-full appearance-none rounded-lg border border-slate-200 bg-white dark:bg-background-dark dark:border-slate-700 dark:text-white py-2 pl-4 pr-10 text-sm font-medium focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-                            <option>All Locations</option>
-                            <option>Ambatondrazaka</option>
-                            <option>Moramanga</option>
-                            <option>Andasibe</option>
-                        </select>
-                        <span
-                            class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-slate-400">expand_more</span>
-                    </div>
-                    <!-- View Toggle -->
-                    <div class="flex h-10 items-center rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
-                        <label class="cursor-pointer">
-                            <input checked="" class="peer sr-only" name="view" type="radio" value="timeline" />
-                            <span
-                                class="flex h-full items-center justify-center rounded-md px-4 py-1.5 text-sm font-medium text-slate-500 transition-all peer-checked:bg-white peer-checked:text-primary peer-checked:shadow-sm dark:peer-checked:bg-background-dark">
-                                <span class="material-symbols-outlined mr-2 text-lg">view_timeline</span>
-                                Timeline
-                            </span>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input class="peer sr-only" name="view" type="radio" value="grid" />
-                            <span
-                                class="flex h-full items-center justify-center rounded-md px-4 py-1.5 text-sm font-medium text-slate-500 transition-all peer-checked:bg-white peer-checked:text-primary peer-checked:shadow-sm dark:peer-checked:bg-background-dark">
-                                <span class="material-symbols-outlined mr-2 text-lg">calendar_month</span>
-                                Grid
-                            </span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-            <!-- Featured Horizontal Timeline -->
-            <div class="mb-16">
-                <div class="mb-6 flex items-center justify-between">
-                    <h4 class="text-lg font-bold uppercase tracking-wider text-secondary">Major Highlights</h4>
-                    <div class="flex gap-2">
-                        <button
-                            class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-background-dark hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
-                            <span class="material-symbols-outlined text-lg">chevron_left</span>
-                        </button>
-                        <button
-                            class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-background-dark hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
-                            <span class="material-symbols-outlined text-lg">chevron_right</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="flex gap-6 overflow-x-auto pb-8 scrollbar-hide snap-x">
-                    <!-- Card 1 -->
-                    <div
-                        class="min-w-[300px] md:min-w-[380px] snap-center group relative overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all">
-                        <div class="h-48 w-full overflow-hidden">
-                            <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                                data-alt="Traditional Malagasy dance performance with colorful clothing"
-                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD6gOn7eyu87M7teUuGoE9dr9nEYolgXlCN7JWv_VPbeMP4FoB51dHG9885Ny0CaZsttD4kBBkelB8zOxslHKtAUJDHZybaHE19jPR2j9PZB9iwCfhalSiMwUdqdfQYSW9oAjmubsWOhq0VEp95oQ1j4qZkx5xsRNskwej87wIFZnOL2RhpNgw_NNrXFMPOVRQt2GLma_MxqpygloGKZxmog7WeOr2t-R4vUW6ZquGj7tznF3lPPjAnnH4Z2bdfwXu1pSf08QN9UQ3b');">
-                            </div>
-                            <div
-                                class="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1 rounded-md text-xs font-bold text-slate-900 dark:text-white shadow-sm flex flex-col items-center border border-slate-100 dark:border-slate-700">
-                                <span class="text-xs uppercase text-slate-500 dark:text-slate-400">MAY</span>
-                                <span class="text-lg font-black text-primary">20</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="material-symbols-outlined text-secondary text-sm">location_on</span>
-                                <span
-                                    class="text-xs font-semibold text-secondary uppercase tracking-wider">Ambatondrazaka</span>
-                            </div>
-                            <h3
-                                class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
-                                Rice Harvest Festival</h3>
-                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">Celebrate the
-                                region's agricultural heritage with traditional music, dance, and gastronomy.</p>
-                            <a class="inline-flex items-center text-sm font-bold text-primary hover:text-primary-dark"
-                                href="#">
-                                Learn More <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Card 2 -->
-                    <div
-                        class="min-w-[300px] md:min-w-[380px] snap-center group relative overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all">
-                        <div class="h-48 w-full overflow-hidden">
-                            <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                                data-alt="People gathering for a traditional ceremony in Madagascar"
-                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAO8rItAIte42GItm0WG3IOjMVsGhnoLMLP4u9Uw1bPtH1k3wB7TdGMSl2C8k_kACCYE6nqUu0AIqIsqvkQXf52UJf3eRBFVJidUYI8R0LwAfDuKGquiDvCMzLzi6befmH21r-i2STADYci1GzMtlNIrP3IcHoy97zQ13N_DHilyGgY2pk6ETJEoMQPfKevo2HEIKVXL0yQ7ltoSjKDFpb161o6lWclVj1IrJecKLMrAW3iqIIzkIb18U0SaIktP1jfSP6a32jj4upv');">
-                            </div>
-                            <div
-                                class="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1 rounded-md text-xs font-bold text-slate-900 dark:text-white shadow-sm flex flex-col items-center border border-slate-100 dark:border-slate-700">
-                                <span class="text-xs uppercase text-slate-500 dark:text-slate-400">JUN</span>
-                                <span class="text-lg font-black text-primary">15</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="material-symbols-outlined text-secondary text-sm">location_on</span>
-                                <span
-                                    class="text-xs font-semibold text-secondary uppercase tracking-wider">Moramanga</span>
-                            </div>
-                            <h3
-                                class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
-                                Famadihana Season Opening</h3>
-                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">Witness the sacred
-                                'Turning of the Bones' ceremony, a pivotal event honoring ancestors.</p>
-                            <a class="inline-flex items-center text-sm font-bold text-primary hover:text-primary-dark"
-                                href="#">
-                                Learn More <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Card 3 -->
-                    <div
-                        class="min-w-[300px] md:min-w-[380px] snap-center group relative overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all">
-                        <div class="h-48 w-full overflow-hidden">
-                            <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                                data-alt="Close up of a lemur in the rainforest"
-                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDeKT3I-YgUInj70uoGgj5unI7HFk3THYf3aaWAaN22qPSRpQR2fMiRpSIMT4D440kyKZ8_jM2y0_TdJ0WvMWvvQI6AO5XdELj8ZfTyORBCwETLl7reMFfsJ087GrjeYUAYb452YB8mFhJP8eORSkQArr5FpwzSjwbbzxYomApSwtgMhiXgx5wtixwVfHF6gdUJBQVOELfrKm1sMAMU0X1wiDEdfZLTsdVy9csh7LYKzy2K84xU3Kf-77jIv1kEzESUegwJGwraRT3v');">
-                            </div>
-                            <div
-                                class="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1 rounded-md text-xs font-bold text-slate-900 dark:text-white shadow-sm flex flex-col items-center border border-slate-100 dark:border-slate-700">
-                                <span class="text-xs uppercase text-slate-500 dark:text-slate-400">JUL</span>
-                                <span class="text-lg font-black text-primary">10</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="material-symbols-outlined text-secondary text-sm">location_on</span>
-                                <span
-                                    class="text-xs font-semibold text-secondary uppercase tracking-wider">Andasibe</span>
-                            </div>
-                            <h3
-                                class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
-                                Indri Indri Awareness Day</h3>
-                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">An eco-tourism
-                                special event dedicated to the conservation of Madagascar's largest lemur.</p>
-                            <a class="inline-flex items-center text-sm font-bold text-primary hover:text-primary-dark"
-                                href="#">
-                                Learn More <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Card 4 -->
-                    <div
-                        class="min-w-[300px] md:min-w-[380px] snap-center group relative overflow-hidden rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all">
-                        <div class="h-48 w-full overflow-hidden">
-                            <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                                data-alt="Fishermen on a lake at sunset"
-                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBYj6pQ_KJjsIdjXObQQ_U9KgnodqvA-ZdxyziL0eLKuBctU3HI3Bm8WtY8jfoXQrIA1h5SNfo0UjQnwfOfu5cb60hV5Vru2YzxMtgLnd-QSPjpBD20_mfcxOibi6Ks5fLsvKZVSIMl2masp5PYLl9N_5ZkMOx4j1bRLd86zXIvT8W9yn_sRiwv1jywxkxBDNATocwSa4g86ias46yp2ocTUl0DVy0_yyjrtmyaajITMFZqJb0QVarGmGdQKfmM43NA6sxPrqlzlmvh');">
-                            </div>
-                            <div
-                                class="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1 rounded-md text-xs font-bold text-slate-900 dark:text-white shadow-sm flex flex-col items-center border border-slate-100 dark:border-slate-700">
-                                <span class="text-xs uppercase text-slate-500 dark:text-slate-400">AUG</span>
-                                <span class="text-lg font-black text-primary">05</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="material-symbols-outlined text-secondary text-sm">location_on</span>
-                                <span
-                                    class="text-xs font-semibold text-secondary uppercase tracking-wider">Ambatosoratra</span>
-                            </div>
-                            <h3
-                                class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
-                                Lake Alaotra Fishermen's Fair</h3>
-                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">Competitions, boat
-                                races, and fresh fish markets celebrating the life of the lake.</p>
-                            <a class="inline-flex items-center text-sm font-bold text-primary hover:text-primary-dark"
-                                href="#">
-                                Learn More <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Detailed Grid / List View -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Left: Interactive Calendar Grid -->
-                <div class="lg:col-span-8">
-                    <div
-                        class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6">
-                        <div class="flex items-center justify-between mb-6">
-                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">June 2024</h3>
-                            <div class="flex gap-2">
-                                <button
-                                    class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"><span
-                                        class="material-symbols-outlined text-slate-500">chevron_left</span></button>
-                                <button
-                                    class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"><span
-                                        class="material-symbols-outlined text-slate-500">chevron_right</span></button>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-7 gap-1 text-center mb-2">
-                            <div class="text-xs font-bold text-slate-400 uppercase py-2">Mon</div>
-                            <div class="text-xs font-bold text-slate-400 uppercase py-2">Tue</div>
-                            <div class="text-xs font-bold text-slate-400 uppercase py-2">Wed</div>
-                            <div class="text-xs font-bold text-slate-400 uppercase py-2">Thu</div>
-                            <div class="text-xs font-bold text-slate-400 uppercase py-2">Fri</div>
-                            <div class="text-xs font-bold text-slate-400 uppercase py-2">Sat</div>
-                            <div class="text-xs font-bold text-slate-400 uppercase py-2">Sun</div>
-                        </div>
-                        <div class="grid grid-cols-7 gap-1 lg:gap-2">
-                            <!-- Empty Days Previous Month -->
-                            <div class="aspect-square p-1">
-                                <div class="h-full w-full"></div>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <div class="h-full w-full"></div>
-                            </div>
-                            <!-- Days -->
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">1</button>
-                            </div>
-                            <!-- ... -->
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">2</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">3</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">4</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">5</button>
-                            </div>
-                            <!-- Active Day Example -->
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg bg-primary/10 border border-primary/20 flex flex-col items-center justify-center transition-colors relative group">
-                                    <span class="text-sm font-bold text-primary">6</span>
-                                    <span class="absolute bottom-2 h-1.5 w-1.5 rounded-full bg-secondary"></span>
-                                    <!-- Tooltip for Grid Item -->
-                                    <div
-                                        class="absolute bottom-full mb-2 hidden group-hover:block z-10 w-48 p-2 bg-slate-900 text-white text-xs rounded shadow-lg pointer-events-none text-center">
-                                        Community Art Fair
-                                    </div>
-                                </button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">7</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">8</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">9</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">10</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">11</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">12</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">13</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">14</button>
-                            </div>
-                            <!-- Major Event Day -->
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg bg-primary text-white shadow-md shadow-primary/20 flex flex-col items-center justify-center transition-transform hover:scale-105 relative group">
-                                    <span class="text-sm font-black">15</span>
-                                    <span class="absolute bottom-2 h-1.5 w-1.5 rounded-full bg-white"></span>
-                                    <div
-                                        class="absolute bottom-full mb-2 hidden group-hover:block z-10 w-48 p-2 bg-slate-900 text-white text-xs rounded shadow-lg pointer-events-none text-center">
-                                        Famadihana Opening
-                                    </div>
-                                </button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">16</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">17</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">18</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">19</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">20</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">21</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">22</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">23</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">24</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">25</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">26</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">27</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">28</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">29</button>
-                            </div>
-                            <div class="aspect-square p-1">
-                                <button
-                                    class="h-full w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors">30</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Right: Upcoming List (Vertical) -->
-                <div class="lg:col-span-4 flex flex-col gap-6">
-                    <div
-                        class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 sticky top-24">
-                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Selected Date</h4>
-                        <!-- Selected Event Detail -->
-                        <div class="flex flex-col gap-4">
-                            <div class="relative rounded-lg overflow-hidden h-40">
-                                <div class="absolute inset-0 bg-cover bg-center"
-                                    data-alt="Close up of traditional woven basket and fabrics"
-                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBo1UidPvn-35I2Mc74OTPAAjSi9alHG0baGH4aNx_tkNYX1ifcn6qjiQ_v-pKFMkwrrvT1W9FIwwA77Im2Co6wXU4k11FBzjxpgJKjFbdkECXsXfC174VPtQhk73qTj1wBl9B2E2pw5mXI0Q9UvYa98FiG7Bb5-Rsf9X4itDXCzMv8Stfekh-6WwooVcIT-e-SVAe-TSphQcQDL7T7iiEF4QJi5SIRfHWXebqVHB9qskqoc9f5XUJpJCpaozbRAl3HhYxI9YKBJzfM');">
+    class="bg-background-light dark:bg-background-dark text-text-main dark:text-slate-100 antialiased min-h-screen flex flex-col">
+    <!-- Header / Navigation -->
+    <div
+        class="relative flex w-full flex-col bg-[#f8fcf8] dark:bg-background-dark group/design-root border-b border-[#e7f3e7] dark:border-white/10">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[1280px] flex-1">
+                    <header class="flex items-center justify-between whitespace-nowrap px-4 lg:px-0 py-3">
+                        <div class="flex items-center gap-8">
+                            <div class="flex items-center gap-4 text-text-main dark:text-white">
+                                <div class="size-8 text-primary">
+                                    <span class="material-symbols-outlined text-[32px]">travel_explore</span>
                                 </div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                                <div class="absolute bottom-3 left-3">
-                                    <p class="text-white text-xs font-semibold uppercase tracking-wider mb-0.5">June 15
-                                    </p>
-                                    <p class="text-white font-bold text-lg">Famadihana Opening</p>
-                                </div>
+                                <h2
+                                    class="text-text-main dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">
+                                    ORTALMA</h2>
                             </div>
-                            <div class="space-y-3">
-                                <div class="flex items-start gap-3">
-                                    <div
-                                        class="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                        <span class="material-symbols-outlined text-sm">schedule</span>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-medium text-slate-900 dark:text-white">09:00 AM - 05:00
-                                            PM</p>
-                                        <p class="text-xs text-slate-500">All day event</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <div
-                                        class="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                        <span class="material-symbols-outlined text-sm">location_on</span>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm font-medium text-slate-900 dark:text-white">Moramanga District
-                                        </p>
-                                        <p class="text-xs text-slate-500">Central Plaza</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <div
-                                        class="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                        <span class="material-symbols-outlined text-sm">info</span>
-                                    </div>
-                                    <div>
-                                        <p class="text-xs text-slate-500 leading-relaxed">
-                                            The opening ceremony of the Famadihana season is a profound cultural
-                                            experience involving music, dance, and ancestral veneration.
-                                        </p>
-                                    </div>
-                                </div>
+                            <div class="hidden lg:flex items-center gap-9">
+                                <a class="text-text-main dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Accueil</a>
+                                <a class="text-text-main dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Découvrir</a>
+                                <a class="text-primary text-sm font-bold leading-normal" href="#">Événements</a>
+                                <a class="text-text-main dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Planifier</a>
+                                <a class="text-text-main dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                                    href="#">Contact</a>
                             </div>
+                        </div>
+                        <div class="flex items-center gap-4">
                             <button
-                                class="mt-2 w-full rounded-lg bg-primary py-2.5 text-sm font-bold text-white shadow-md hover:bg-primary-dark transition-colors">
-                                Book Experience
+                                class="hidden md:flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary hover:bg-primary-dark transition-colors text-[#0e1b0e] text-sm font-bold leading-normal tracking-[0.015em]">
+                                <span class="truncate">S'inscrire à la Newsletter</span>
+                            </button>
+                            <button class="lg:hidden text-text-main dark:text-white">
+                                <span class="material-symbols-outlined">menu</span>
                             </button>
                         </div>
-                        <hr class="my-6 border-slate-200 dark:border-slate-700" />
-                        <!-- Mini List of other events this month -->
-                        <h5 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">Also in June</h5>
-                        <div class="space-y-4">
-                            <div class="flex gap-3 items-center group cursor-pointer">
-                                <div
-                                    class="h-12 w-12 rounded-lg bg-slate-200 dark:bg-slate-700 flex flex-col items-center justify-center shrink-0">
-                                    <span class="text-[10px] uppercase font-bold text-slate-500">JUN</span>
-                                    <span class="text-sm font-bold text-slate-900 dark:text-white">06</span>
-                                </div>
-                                <div>
-                                    <p
-                                        class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
-                                        Community Art Fair</p>
-                                    <p class="text-xs text-slate-500">Ambatondrazaka</p>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content Wrapper -->
+    <main class="flex-1 w-full flex justify-center">
+        <div class="w-full max-w-[1280px] px-4 md:px-10 lg:px-40 py-8 lg:py-12 flex flex-col gap-12 lg:gap-16">
+
+            <!-- Hero Section -->
+            <div
+                class="relative w-full rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl min-h-[500px] flex items-center">
+                <div class="absolute inset-0 bg-cover bg-center"
+                    data-alt="Traditional Malagasy dance performance with vibrant costumes"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAnZG7F8TW7Ux5UAiW7ZiorI6ePcbvU3_iEaPspeuiG3WwEFw14goB99j_ha1SR96eF5YbfDUfeSsf-WPGy3i1W7tQh89g_OL9oJ6puVwtf13ua_96lDlgSwuBcaz7HlycUlhc6Fr0fgulvXvDk-EZ9UyeUQ76kKkTTv2nndRtKqtxAK2780c4tuCpJaDRe8mLYW22xcbNh6eJYSfGdrLRv1x8oyfNbzv1-jORhEuvwNqs5mBgmJ-B7OAf672I8wr94SeEZByvAii54');">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-background-dark/95 via-background-dark/80 to-transparent">
+                </div>
+                <div class="relative z-10 p-8 md:p-16 lg:p-20 max-w-3xl">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/20 backdrop-blur-md border border-primary/30 text-primary text-xs font-bold uppercase tracking-widest mb-6">
+                        <span class="material-symbols-outlined text-[16px]">calendar_month</span>
+                        Agenda Officiel 2024
+                    </div>
+                    <h1
+                        class="text-4xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1] mb-6">
+                        Rythmes d'<span class="text-primary italic">Alaotra-Mangoro</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-200 leading-relaxed mb-8 max-w-xl font-medium">
+                        Plongez dans le cœur battant de Madagascar. Des rituels sacrés marquant les saisons aux
+                        festivals vibrants célébrant la vie et la récolte, rejoignez-nous pour expérimenter l'âme de
+                        notre région.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#calendar"
+                            class="inline-flex items-center justify-center h-12 px-8 rounded-xl bg-primary hover:bg-primary-dark text-text-main font-bold transition-transform hover:-translate-y-0.5">
+                            Voir le Calendrier
+                        </a>
+                        <a href="#featured"
+                            class="inline-flex items-center justify-center h-12 px-8 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold border border-white/20 transition-colors">
+                            Événements Phares
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats/Highlights Strip -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-8 -mt-8 relative z-20 px-4">
+                <div
+                    class="bg-white dark:bg-white/5 backdrop-blur-lg border border-slate-100 dark:border-white/10 rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl lg:text-4xl font-black text-primary mb-1">12+</span>
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Festivals Annuels</span>
+                </div>
+                <div
+                    class="bg-white dark:bg-white/5 backdrop-blur-lg border border-slate-100 dark:border-white/10 rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl lg:text-4xl font-black text-primary mb-1">2</span>
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Événements Majeurs</span>
+                </div>
+                <div
+                    class="bg-white dark:bg-white/5 backdrop-blur-lg border border-slate-100 dark:border-white/10 rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl lg:text-4xl font-black text-primary mb-1">100%</span>
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Authenticité</span>
+                </div>
+                <div
+                    class="bg-white dark:bg-white/5 backdrop-blur-lg border border-slate-100 dark:border-white/10 rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl lg:text-4xl font-black text-primary mb-1">Tous</span>
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sont les Bienvenus</span>
+                </div>
+            </div>
+
+            <!-- Featured Event Highlight -->
+            <section id="featured" class="scroll-mt-32">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="size-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined text-[28px]">star</span>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-bold text-primary uppercase tracking-widest mb-1">Célébration
+                            Distinctive</h2>
+                        <h3 class="text-3xl font-black text-text-main dark:text-white">Festival Akory Aly</h3>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-white/5 border border-slate-100 dark:border-white/10 rounded-3xl overflow-hidden shadow-lg flex flex-col lg:flex-row">
+                    <div class="w-full lg:w-1/2 h-64 lg:h-auto bg-cover bg-center"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDB7kM5XPng89GcOhO4DPeIhS2wweZjIlEfD5Qxm-JgFEtN4l3EiBL2sI3mL45IvPJTe_zeoQWRJCZIDayp_zSX79wXfIYcr6xbkkxGp_iNDfjxrM5FEj7QOaWbljO6UXCTc826sN_OuFFNISwRznPamWsgWMLCc9IgRqETH0LUD4kvwiZ5x7rwe_dHlVbSH6red5jKXvcL3i3i5OZ9cpYhaTwOlwcpVQpm30Pbu1A4O64f4AuETjUPbuJxYrNTtnyVdHf_ZCl4sbXC');">
+                    </div>
+                    <div class="w-full lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span
+                                class="px-3 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold uppercase tracking-wider">Août
+                                2024</span>
+                            <span class="flex items-center text-xs font-medium text-slate-500"><span
+                                    class="material-symbols-outlined text-[16px] mr-1">location_on</span>
+                                Ambatondrazaka</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-text-main dark:text-white mb-4">La Fête de la Récolte "Akory
+                            Aly"</h4>
+                        <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                            Le festival le plus important de l'ethnie Sihanaka, célébrant une abondante récolte de riz
+                            (Vary). Cet événement vibrant propose des danses traditionnelles, de la musique, des festins
+                            et exprime la gratitude aux ancêtres pour la prospérité du Grenier à Riz de Madagascar.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">music_note</span>
+                                <span class="text-sm font-medium text-text-main dark:text-slate-200">Musique en
+                                    Direct</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">restaurant</span>
+                                <span class="text-sm font-medium text-text-main dark:text-slate-200">Restauration
+                                    Traditionnelle</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">groups</span>
+                                <span class="text-sm font-medium text-text-main dark:text-slate-200">Défilés
+                                    Communautaires</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">potted_plant</span>
+                                <span class="text-sm font-medium text-text-main dark:text-slate-200">Cérémonial du
+                                    Riz</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Calendar Interface -->
+            <section id="calendar" class="scroll-mt-32">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <h2 class="text-3xl font-black text-text-main dark:text-white mb-2">Calendrier des Événements
+                        </h2>
+                        <p class="text-slate-500 dark:text-slate-400">Découvrez ce qui se passe durant votre visite.</p>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="flex flex-wrap gap-2">
+                        <button
+                            class="px-4 py-2 rounded-full bg-text-main dark:bg-white text-white dark:text-text-main text-sm font-bold transition-colors">Tous</button>
+                        <button
+                            class="px-4 py-2 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 text-sm font-medium transition-colors">Culturel</button>
+                        <button
+                            class="px-4 py-2 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 text-sm font-medium transition-colors">Nature</button>
+                        <button
+                            class="px-4 py-2 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 text-sm font-medium transition-colors">Festivals</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- Month Block: May -->
+                    <div
+                        class="border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden bg-white dark:bg-[#152815]">
+                        <div
+                            class="bg-slate-50 dark:bg-white/5 px-6 py-4 border-b border-slate-200 dark:border-white/10">
+                            <h3 class="text-xl font-bold text-text-main dark:text-white">Mai</h3>
+                        </div>
+                        <div class="divide-y divide-slate-100 dark:divide-white/5">
+                            <!-- Event Item -->
+                            <div
+                                class="p-6 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group cursor-pointer">
+                                <div class="flex gap-4">
+                                    <div
+                                        class="flex flex-col items-center justify-center w-14 h-16 rounded-xl bg-primary/10 text-primary flex-shrink-0">
+                                        <span class="text-xs font-bold uppercase tracking-wider">Mai</span>
+                                        <span class="text-xl font-black leading-none mt-1">15</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <h4
+                                                class="text-lg font-bold text-text-main dark:text-white group-hover:text-primary transition-colors">
+                                                Fête des Lémuriens (Journée Mondiale du Lémurien)</h4>
+                                        </div>
+                                        <div class="flex items-center gap-3 text-xs text-slate-500 mb-3">
+                                            <span class="flex items-center"><span
+                                                    class="material-symbols-outlined text-[14px] mr-1">location_on</span>
+                                                Andasibe</span>
+                                            <span class="flex items-center"><span
+                                                    class="material-symbols-outlined text-[14px] mr-1">category</span>
+                                                Nature</span>
+                                        </div>
+                                        <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">
+                                            Sensibilisation locale et célébrations axées sur la préservation du lémurien
+                                            Indri, avec des activités éducatives, des plantations d'arbres et des
+                                            visites guidées des réserves.</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="flex gap-3 items-center group cursor-pointer">
-                                <div
-                                    class="h-12 w-12 rounded-lg bg-slate-200 dark:bg-slate-700 flex flex-col items-center justify-center shrink-0">
-                                    <span class="text-[10px] uppercase font-bold text-slate-500">JUN</span>
-                                    <span class="text-sm font-bold text-slate-900 dark:text-white">22</span>
+                        </div>
+                    </div>
+
+                    <!-- Month Block: June -->
+                    <div
+                        class="border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden bg-white dark:bg-[#152815]">
+                        <div
+                            class="bg-slate-50 dark:bg-white/5 px-6 py-4 border-b border-slate-200 dark:border-white/10">
+                            <h3 class="text-xl font-bold text-text-main dark:text-white">Juin</h3>
+                        </div>
+                        <div class="divide-y divide-slate-100 dark:divide-white/5">
+                            <!-- Event Item -->
+                            <div
+                                class="p-6 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group cursor-pointer">
+                                <div class="flex gap-4">
+                                    <div
+                                        class="flex flex-col items-center justify-center w-14 h-16 rounded-xl bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 flex-shrink-0">
+                                        <span class="text-xs font-bold uppercase tracking-wider">Jun</span>
+                                        <span class="text-xl font-black leading-none mt-1">26</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <h4
+                                                class="text-lg font-bold text-text-main dark:text-white group-hover:text-primary transition-colors">
+                                                Jour de l'Indépendance Malgache</h4>
+                                        </div>
+                                        <div class="flex items-center gap-3 text-xs text-slate-500 mb-3">
+                                            <span class="flex items-center"><span
+                                                    class="material-symbols-outlined text-[14px] mr-1">location_on</span>
+                                                Toute la Région (Événement Principal : Moramanga)</span>
+                                            <span class="flex items-center"><span
+                                                    class="material-symbols-outlined text-[14px] mr-1">category</span>
+                                                National</span>
+                                        </div>
+                                        <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">Célébrations
+                                            vibrantes à l'échelle nationale. À Moramanga, attendez-vous à des défilés
+                                            dans les rues, de la musique en direct (Hira Gasy), des podiums et des feux
+                                            d'artifice spectaculaires le soir, précédés de marches aux lampions la
+                                            veille.</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <p
-                                        class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
-                                        Zebu Market Day</p>
-                                    <p class="text-xs text-slate-500">Antanifotsy</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Month Block: October -->
+                    <div
+                        class="border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden bg-white dark:bg-[#152815]">
+                        <div
+                            class="bg-slate-50 dark:bg-white/5 px-6 py-4 border-b border-slate-200 dark:border-white/10">
+                            <h3 class="text-xl font-bold text-text-main dark:text-white">Octobre</h3>
+                        </div>
+                        <div class="divide-y divide-slate-100 dark:divide-white/5">
+                            <!-- Event Item -->
+                            <div
+                                class="p-6 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group cursor-pointer">
+                                <div class="flex gap-4">
+                                    <div
+                                        class="flex flex-col items-center justify-center w-14 h-16 rounded-xl bg-orange-100 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 flex-shrink-0">
+                                        <span class="text-xs font-bold uppercase tracking-wider">Oct</span>
+                                        <span class="text-xl font-black leading-none mt-1">12</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <h4
+                                                class="text-lg font-bold text-text-main dark:text-white group-hover:text-primary transition-colors">
+                                                Festival du Bandro</h4>
+                                        </div>
+                                        <div class="flex items-center gap-3 text-xs text-slate-500 mb-3">
+                                            <span class="flex items-center"><span
+                                                    class="material-symbols-outlined text-[14px] mr-1">location_on</span>
+                                                Lac Alaotra (Andreba)</span>
+                                            <span class="flex items-center"><span
+                                                    class="material-symbols-outlined text-[14px] mr-1">category</span>
+                                                Nature/Culture</span>
+                                        </div>
+                                        <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">Un événement
+                                            communautaire unique célébrant les efforts de conservation autour du Bandro
+                                            endémique (lémurien des bambous du lac Alaotra). Comprend des excursions en
+                                            bateau traditionnelles (pirogues) et des danses mettant en valeur le
+                                            folklore local des zones humides.</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+
+                <div class="mt-8 text-center">
+                    <button
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-slate-200 dark:border-white/10 text-text-main dark:text-white font-bold hover:border-primary hover:text-primary transition-colors">
+                        Charger Plus d'Événements
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                    <p class="text-xs text-slate-400 mt-4">* Les dates d'événements sont sujettes à modification.
+                        Veuillez contacter l'ORTALMA pour confirmation finale avant de planifier votre voyage.</p>
+                </div>
+            </section>
+
+            <!-- Cultural Etiquette Banner -->
+            <section
+                class="bg-primary-light dark:bg-primary/10 rounded-2xl md:rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 opacity-10">
+                    <span class="material-symbols-outlined text-[200px]">handshake</span>
+                </div>
+                <div class="relative z-10">
+                    <div
+                        class="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 text-primary-dark dark:text-primary text-xs font-bold uppercase tracking-wider">
+                        Conseil aux Visiteurs
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black text-text-main dark:text-white mb-4">Étiquette Culturelle
+                    </h2>
+                    <p class="text-slate-700 dark:text-slate-300 mb-8 max-w-2xl text-lg leading-relaxed">
+                        Le respect des coutumes locales (fomba) et des tabous (fady) est crucial pour assister à des
+                        événements traditionnels.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div
+                            class="bg-white/60 dark:bg-background-dark/50 backdrop-blur rounded-xl p-5 border border-white/50 dark:border-white/10">
+                            <span class="material-symbols-outlined text-primary mb-3">photo_camera</span>
+                            <h4 class="font-bold text-text-main dark:text-white text-sm mb-2">Demander Avant de
+                                Photographier</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Demandez toujours la permission avant
+                                de prendre des photos de personnes ou lors de rituels spécifiques.</p>
+                        </div>
+                        <div
+                            class="bg-white/60 dark:bg-background-dark/50 backdrop-blur rounded-xl p-5 border border-white/50 dark:border-white/10">
+                            <span class="material-symbols-outlined text-primary mb-3">checkroom</span>
+                            <h4 class="font-bold text-text-main dark:text-white text-sm mb-2">Tenue Modeste</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Habillez-vous de manière conservatrice
+                                pour les cérémonies religieuses ou communautaires. Les épaules et les genoux couverts
+                                sont des signes de respect.</p>
+                        </div>
+                        <div
+                            class="bg-white/60 dark:bg-background-dark/50 backdrop-blur rounded-xl p-5 border border-white/50 dark:border-white/10">
+                            <span class="material-symbols-outlined text-primary mb-3">sign_language</span>
+                            <h4 class="font-bold text-text-main dark:text-white text-sm mb-2">Fady (Tabous) Locaux</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Demandez à votre guide les "fady"
+                                spécifiques à chaque village, car pointer avec un seul doigt ou porter certains
+                                vêtements peut être interdit.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </div>
     </main>
     <!-- Footer -->
-    <footer
-        class="bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-                <div class="col-span-1 md:col-span-2">
-                    <div class="flex items-center gap-2 mb-4">
-                        <div class="flex h-8 w-8 items-center justify-center rounded bg-primary text-white">
-                            <span class="material-symbols-outlined text-lg">travel_explore</span>
-                        </div>
-                        <span class="text-lg font-bold text-slate-900 dark:text-white">ORTALMA</span>
-                    </div>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
-                        Official Regional Tourism Office of Alaotra-Mangoro. Promoting sustainable tourism and
-                        preserving our unique cultural heritage.
-                    </p>
-                    <div class="flex gap-4">
-                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
-                                class="sr-only">Facebook</span><svg class="h-5 w-5" fill="currentColor"
-                                viewbox="0 0 24 24">
-                                <path
-                                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z">
-                                </path>
-                            </svg></a>
-                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
-                                class="sr-only">Instagram</span><svg class="h-5 w-5" fill="currentColor"
-                                viewbox="0 0 24 24">
-                                <path
-                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z">
-                                </path>
-                            </svg></a>
-                    </div>
+    <footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-white/10 py-12 w-full">
+        <div class="max-w-[1280px] w-full mx-auto px-4 md:px-10 lg:px-40">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-2xl">travel_explore</span>
+                    <span class="font-bold text-lg text-text-main dark:text-white">ORTALMA</span>
                 </div>
-                <div>
-                    <h5 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Discover
-                    </h5>
-                    <ul class="space-y-3">
-                        <li><a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Our
-                                Region</a></li>
-                        <li><a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Cultural
-                                Sites</a></li>
-                        <li><a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">National
-                                Parks</a></li>
-                        <li><a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Local
-                                Crafts</a></li>
-                    </ul>
+                <div class="flex flex-wrap justify-center gap-8 text-sm text-slate-500 dark:text-slate-400">
+                    <a class="hover:text-primary transition-colors" href="#">À propos de Nous</a>
+                    <a class="hover:text-primary transition-colors" href="#">Politique de Confidentialité</a>
+                    <a class="hover:text-primary transition-colors" href="#">Plan du Site</a>
                 </div>
-                <div>
-                    <h5 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Contact
-                    </h5>
-                    <ul class="space-y-3">
-                        <li class="flex items-center gap-2 text-sm text-slate-500">
-                            <span class="material-symbols-outlined text-sm">mail</span> info@ortalma.mg
-                        </li>
-                        <li class="flex items-center gap-2 text-sm text-slate-500">
-                            <span class="material-symbols-outlined text-sm">call</span> +261 38 09 793 35
-                        </li>
-                        <li class="flex items-center gap-2 text-sm text-slate-500">
-                            <span class="material-symbols-outlined text-sm">location_on</span> IMMEUBLE RESTAURANT
-                            BEZANOZANO (1è ETAGE) 514, Moramanga, Madagascar
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div
-                class="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-xs text-slate-400">© 2024 ORTALMA. All rights reserved.</p>
-                <div class="flex gap-6">
-                    <a class="text-xs text-slate-400 hover:text-slate-600" href="#">Privacy Policy</a>
-                    <a class="text-xs text-slate-400 hover:text-slate-600" href="#">Terms of Use</a>
+                <div class="text-sm text-slate-400 dark:text-slate-500">
+                    © 2026 ORTALMA. Tous droits réservés.
                 </div>
             </div>
         </div>
