@@ -30,6 +30,13 @@ for (const [targetName, sourcePath] of Object.entries(map)) {
     }
 }
 
+// 2b. Copy assets folder
+const sourceAssets = path.join(sourceBase, 'assets');
+const targetAssets = path.join(targetDir, 'assets');
+if (fs.existsSync(sourceAssets)) {
+    fs.cpSync(sourceAssets, targetAssets, { recursive: true });
+}
+
 // 3. Extract header and footer from index.html (source)
 const indexPath = path.join(targetDir, 'index.html');
 if (!fs.existsSync(indexPath)) {
