@@ -11,6 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">
         tailwind.config = {
@@ -237,29 +238,23 @@
         <!-- Map Container Area -->
         <div class="flex-1 h-full bg-[#E5E3DF] dark:bg-[#242f3e] relative">
 
-            <!-- Map Placeholder implementation (Mockup) -->
-            <!-- In a real implementation, this would be a Mapbox GL JS or Leaflet div container -->
-            <div class="absolute inset-0 z-0">
-                <!-- Map Tiles Placeholder Image -->
-                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB7kM5XPng89GcOhO4DPeIhS2wweZjIlEfD5Qxm-JgFEtN4l3EiBL2sI3mL45IvPJTe_zeoQWRJCZIDayp_zSX79wXfIYcr6xbkkxGp_iNDfjxrM5FEj7QOaWbljO6UXCTc826sN_OuFFNISwRznPamWsgWMLCc9IgRqETH0LUD4kvwiZ5x7rwe_dHlVbSH6red5jKXvcL3i3i5OZ9cpYhaTwOlwcpVQpm30Pbu1A4O64f4AuETjUPbuJxYrNTtnyVdHf_ZCl4sbXC"
-                    alt="Map Base"
-                    class="w-full h-full object-cover opacity-50 dark:opacity-30 mix-blend-multiply dark:mix-blend-screen" />
-            </div>
+            <!-- Interactive Map Container -->
+            <div id="map" class="absolute inset-0 z-0"></div>
 
             <!-- Floating Map Controls -->
             <div class="absolute right-4 bottom-8 flex flex-col gap-2 z-10">
                 <div
                     class="bg-white dark:bg-[#152815] rounded-xl shadow-lg border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col">
-                    <button
+                    <button id="zoom-in"
                         class="size-10 flex items-center justify-center text-text-main dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors border-b border-slate-200 dark:border-white/10">
                         <span class="material-symbols-outlined">add</span>
                     </button>
-                    <button
+                    <button id="zoom-out"
                         class="size-10 flex items-center justify-center text-text-main dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
                         <span class="material-symbols-outlined">remove</span>
                     </button>
                 </div>
-                <button
+                <button id="locate-me"
                     class="size-10 bg-white dark:bg-[#152815] rounded-xl shadow-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-text-main dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
                     <span class="material-symbols-outlined">my_location</span>
                 </button>
@@ -276,72 +271,7 @@
                 </div>
             </div>
 
-            <!-- Map Markers (Mockup Elements positioned absolutely) -->
-
-            <!-- Marker: Andasibe -->
-            <div class="absolute top-[45%] left-[30%] z-20 group cursor-pointer"
-                style="transform: translate(-50%, -100%);">
-                <!-- Info Window (hidden by default, shown on hover/click) -->
-                <div
-                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-white dark:bg-background-dark rounded-xl shadow-xl border border-slate-200 dark:border-white/10 p-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all scale-95 group-hover:scale-100 origin-bottom">
-                    <h5 class="font-bold text-sm text-text-main dark:text-white leading-tight mb-1">Parc National
-                        d'Andasibe</h5>
-                    <p class="text-xs text-slate-500 line-clamp-2">Lémuriens Indri &amp; Forêt Tropicale</p>
-                </div>
-
-                <!-- Pin icon -->
-                <div class="relative flex items-center justify-center">
-                    <div class="absolute -inset-1 rounded-full bg-primary/30 animate-ping"></div>
-                    <div
-                        class="w-8 h-8 bg-primary rounded-full shadow-md flex items-center justify-center text-white border-2 border-white relative z-10 transition-transform group-hover:scale-110 group-hover:bg-primary-dark">
-                        <span class="material-symbols-outlined text-[18px]">park</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Marker: Moramanga -->
-            <div class="absolute top-[50%] left-[25%] z-20 group cursor-pointer"
-                style="transform: translate(-50%, -100%);">
-                <div
-                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-40 bg-white dark:bg-background-dark rounded-xl shadow-xl border border-slate-200 dark:border-white/10 p-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all scale-95 group-hover:scale-100 origin-bottom">
-                    <h5 class="font-bold text-sm text-text-main dark:text-white leading-tight mb-1">Moramanga</h5>
-                    <p class="text-xs text-slate-500">Ville Carrefour</p>
-                </div>
-                <div
-                    class="w-6 h-6 bg-slate-800 dark:bg-slate-200 rounded-full shadow-md flex items-center justify-center text-white dark:text-black border-[1.5px] border-white dark:border-black transition-transform group-hover:scale-110">
-                    <span class="material-symbols-outlined text-[14px]">signpost</span>
-                </div>
-            </div>
-
-            <!-- Marker: Ambatondrazaka (Lake Alaotra) -->
-            <div class="absolute top-[20%] left-[45%] z-20 group cursor-pointer"
-                style="transform: translate(-50%, -100%);">
-                <div
-                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-white dark:bg-background-dark rounded-xl shadow-xl border border-slate-200 dark:border-white/10 p-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-all scale-95 group-hover:scale-100 origin-bottom">
-                    <h5 class="font-bold text-sm text-text-main dark:text-white leading-tight mb-1">Ambatondrazaka</h5>
-                    <p class="text-xs text-slate-500">Capitale du Lac Alaotra</p>
-                </div>
-                <div
-                    class="w-8 h-8 bg-blue-500 rounded-full shadow-md flex items-center justify-center text-white border-2 border-white transition-transform group-hover:scale-110 group-hover:bg-blue-600">
-                    <span class="material-symbols-outlined text-[18px]">water</span>
-                </div>
-            </div>
-
-            <!-- Route Line Mockup (SVG) -->
-            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10"
-                style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">
-                <!-- RN2 approximated path -->
-                <path d="M 100,600 Q 200,550 250,500 T 350,450" fill="none" stroke="#eab308" stroke-width="4"
-                    stroke-dasharray="8,4" class="opacity-80" />
-                <text x="150" y="560" fill="#eab308" font-size="12" font-weight="bold" font-family="sans-serif"
-                    class="bg-white px-1">RN2</text>
-
-                <!-- RN44 approximated path -->
-                <path d="M 250,500 Q 300,400 400,250 T 450,200" fill="none" stroke="#f97316" stroke-width="4"
-                    stroke-dasharray="8,4" class="opacity-80" />
-                <text x="360" y="320" fill="#f97316" font-size="12" font-weight="bold"
-                    font-family="sans-serif">RN44</text>
-            </svg>
+            <!-- Map Markers Managed by Leaflet -->
         </div>
 
         <!-- Mobile Bottom Sheet / Filter Bar -->
@@ -374,6 +304,63 @@
         </div>
 
     </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var map = L.map('map', {
+                zoomControl: false // Using custom controls
+            }).setView([-18.4, 48.3], 8);
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                subdomains: 'abcd',
+                maxZoom: 20
+            }).addTo(map);
+
+            // Custom UI Controls functionality
+            document.getElementById('zoom-in').addEventListener('click', function () {
+                map.zoomIn();
+            });
+            document.getElementById('zoom-out').addEventListener('click', function () {
+                map.zoomOut();
+            });
+            document.getElementById('locate-me').addEventListener('click', function () {
+                map.locate({ setView: true, maxZoom: 16 });
+            });
+
+            // Map Markers definition
+            const andasibeIcon = L.divIcon({
+                className: 'custom-div-icon',
+                html: "<div class='w-8 h-8 bg-primary rounded-full shadow-md flex items-center justify-center text-white border-2 border-white transition-transform hover:scale-110'><span class='material-symbols-outlined text-[18px]'>park</span></div>",
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
+            });
+            L.marker([-18.9333, 48.4167], { icon: andasibeIcon }).addTo(map)
+                .bindPopup("<div class='w-48 overflow-hidden'><h5 class='font-bold text-sm text-text-main mb-1'>Parc National d'Andasibe</h5><p class='text-xs text-slate-500'>Lémuriens Indri & Forêt Tropicale</p></div>");
+
+            const moramangaIcon = L.divIcon({
+                className: 'custom-div-icon',
+                html: "<div class='w-8 h-8 bg-slate-800 rounded-full shadow-md flex items-center justify-center text-white border-2 border-white transition-transform hover:scale-110'><span class='material-symbols-outlined text-[18px]'>signpost</span></div>",
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
+            });
+            L.marker([-18.9458, 48.2312], { icon: moramangaIcon }).addTo(map)
+                .bindPopup("<div class='w-48 overflow-hidden'><h5 class='font-bold text-sm text-text-main mb-1'>Moramanga</h5><p class='text-xs text-slate-500'>Ville Carrefour</p></div>");
+
+            const alaotraIcon = L.divIcon({
+                className: 'custom-div-icon',
+                html: "<div class='w-8 h-8 bg-blue-500 rounded-full shadow-md flex items-center justify-center text-white border-2 border-white transition-transform hover:scale-110'><span class='material-symbols-outlined text-[18px]'>water</span></div>",
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
+            });
+            L.marker([-17.8309, 48.4239], { icon: alaotraIcon }).addTo(map)
+                .bindPopup("<div class='w-48 overflow-hidden'><h5 class='font-bold text-sm text-text-main mb-1'>Ambatondrazaka</h5><p class='text-xs text-slate-500'>Capitale du Lac Alaotra</p></div>");
+        });
+    </script>
 </body>
 
 </html>
